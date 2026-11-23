@@ -1,79 +1,150 @@
 
 import React from "react";
-import "./Skills.css";
 import { motion } from "framer-motion";
-import { useTranslation } from "react-i18next";
+import {
+    Code2,
+    Palette,
+    Layers3,
+    Database,
+    Wrench,
+    ArrowUpRight,
+} from "lucide-react";
+
+import "./Skills.css";
+
+const skillGroups = [
+    {
+        number: "01",
+        title: "Frontend dasturlash",
+        description: "Veb-saytlar va foydalanuvchi interfeyslarini yaratish.",
+        icon: Code2,
+        skills: ["HTML5", "CSS3", "JavaScript", "React", "Responsive Design"],
+    },
+    {
+        number: "02",
+        title: "Dizayn va interfeys",
+        description: "Zamonaviy va foydalanuvchiga qulay dizaynlar.",
+        icon: Palette,
+        skills: ["Figma", "UI / UX", "CSS Animations", "Framer Motion"],
+    },
+    {
+        number: "03",
+        title: "Kutubxonalar va vositalar",
+        description: "Loyihalarni ishlab chiqishda foydalanadigan texnologiyalar.",
+        icon: Layers3,
+        skills: ["Vite", "Bootstrap", "Tailwind CSS", "SCSS"],
+    },
+    {
+        number: "04",
+        title: "Dasturlash va API",
+        description: "Ma'lumotlar bilan ishlash va dasturlash asoslari.",
+        icon: Database,
+        skills: ["REST API", "Python", "C#", "JSON"],
+    },
+    {
+        number: "05",
+        title: "Ishlab chiqish vositalari",
+        description: "Kod yozish, boshqarish va loyihalarni joylashtirish.",
+        icon: Wrench,
+        skills: ["Git", "GitHub", "VS Code", "Vercel"],
+    },
+];
 
 export default function Skills() {
-    const { t } = useTranslation();
-
-    const skills = [
-        { name: "HTML", value: 90 },
-        { name: "CSS", value: 90 },
-        { name: "JavaScript", value: 80 },
-        { name: "React", value: 75 },
-        { name: "C#", value: 40 },
-        { name: "Python", value: 20 },
-        { name: "AI", value: 60 },
-    ];
-
     return (
         <section className="skills" id="skills">
             <div className="skills-container">
 
+                {/* HEADER */}
                 <motion.div
                     className="skills-heading"
-                    initial={{ opacity: 0, y: 25 }}
+                    initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6 }}
+                    transition={{ duration: 0.7 }}
                     viewport={{ once: true }}
                 >
-                    <span className="skills-label">04 — EXPERTISE</span>
+                    <span className="skills-label">
+                        04 — MENING KO‘NIKMALARIM
+                    </span>
+
                     <h2 className="skills-title">
-                        {t("skills.title")}<span>.</span>
+                        Bilim va
+                        <br />
+                        texnologiyalar<span>.</span>
                     </h2>
+
+                    <div className="skills-heading-bottom">
+                        <p>
+                            G‘oyalarni hayotga tatbiq etishda foydalanadigan
+                            texnologiyalar va vositalar.
+                        </p>
+
+                        <span>DOIMIY RIVOJLANISH</span>
+                    </div>
                 </motion.div>
 
+                {/* SKILL GROUPS */}
                 <div className="skills-grid">
-                    {skills.map((skill, index) => (
-                        <motion.div
-                            className="skill-card"
-                            key={skill.name}
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{
-                                duration: 0.5,
-                                delay: index * 0.08
-                            }}
-                            viewport={{ once: true, amount: 0.2 }}
-                        >
-                            <div className="skill-top">
-                                <span className="skill-name">
-                                    {skill.name}
-                                </span>
-                                <span className="skill-value">
-                                    {skill.value}%
-                                </span>
-                            </div>
+                    {skillGroups.map((group, index) => {
+                        const Icon = group.icon;
 
-                            <div className="skill-bar">
-                                <motion.div
-                                    className="skill-fill"
-                                    initial={{ width: 0 }}
-                                    whileInView={{
-                                        width: `${skill.value}%`
-                                    }}
-                                    transition={{
-                                        duration: 1.2,
-                                        ease: "easeOut",
-                                        delay: 0.2 + index * 0.08
-                                    }}
-                                    viewport={{ once: true }}
+                        return (
+                            <motion.article
+                                className="skill-card"
+                                key={group.number}
+                                initial={{ opacity: 0, y: 35 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{
+                                    duration: 0.6,
+                                    delay: index * 0.1,
+                                }}
+                                viewport={{ once: true, amount: 0.15 }}
+                            >
+                                <div className="skill-card-top">
+                                    <span className="skill-number">
+                                        {group.number}
+                                    </span>
+
+                                    <Icon
+                                        className="skill-icon"
+                                        size={24}
+                                        strokeWidth={1.4}
+                                    />
+                                </div>
+
+                                <h3>{group.title}</h3>
+
+                                <p className="skill-description">
+                                    {group.description}
+                                </p>
+
+                                <div className="skill-tags">
+                                    {group.skills.map((skill) => (
+                                        <span key={skill}>{skill}</span>
+                                    ))}
+                                </div>
+
+                                <ArrowUpRight
+                                    className="skill-arrow"
+                                    size={20}
+                                    strokeWidth={1.5}
                                 />
-                            </div>
-                        </motion.div>
-                    ))}
+                            </motion.article>
+                        );
+                    })}
                 </div>
+
+                {/* BOTTOM TEXT */}
+                <motion.div
+                    className="skills-bottom"
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    transition={{ duration: 0.8 }}
+                    viewport={{ once: true }}
+                >
+                    <span>O‘RGANISH — TO‘XTAMAYDIGAN JARAYON.</span>
+                    <span>05 / 05</span>
+                </motion.div>
 
             </div>
         </section>

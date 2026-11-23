@@ -1,161 +1,83 @@
-
 import React from "react";
 import { motion } from "framer-motion";
-import { useTranslation } from "react-i18next";
-import {
-    ArrowUpRight,
-    ArrowDown,
-    Sparkles
-} from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 
 import "./Home.css";
-import img from "../pages/photos/adam-bmw.jpg";
-import SectionReveal from "../components/SectionReveal";
+import heroImage from "../pages/photos/adam-bmw.jpg";
 
 const Home = () => {
-    const { t } = useTranslation();
-
     return (
         <section className="home" id="home">
-
-            {/* BACKGROUND */}
-            <div className="home-bg"></div>
-            <div className="home-grid"></div>
-
-            <div className="home-container">
-
-                {/* LEFT CONTENT */}
-                <SectionReveal>
-                    <motion.div
-                        className="home-left"
-                        initial={{ opacity: 0, y: 35 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8 }}
-                        viewport={{ once: true }}
-                    >
-
-                        <div className="home-label">
-                            <span className="home-label-dot"></span>
-                            <span>PERSONAL PORTFOLIO</span>
-                            <span className="home-label-line"></span>
-                        </div>
-
-                        <div className="home-intro">
-                            <span className="home-small-text">
-                                HELLO, I'M
-                            </span>
-
-                            <h1 className="home-title">
-                                ADHAMJON
-                                <span>SODIQOV<span className="gold-dot">.</span></span>
-                            </h1>
-                        </div>
-
-                        <div className="home-role">
-                            <Sparkles size={17} />
-                            <span>{t("home.tag1")}</span>
-                            <span className="role-divider">/</span>
-                            <span>{t("home.tag2")}</span>
-                        </div>
-
-                        <p className="home-description">
-                            {t("home.description")}
-                        </p>
-
-                        <div className="home-actions">
-
-                            <a href="#portfolio" className="home-primary-btn">
-                                <span>Explore my work</span>
-                                <ArrowUpRight size={19} />
-                            </a>
-
-                            <a href="#contact" className="home-secondary-btn">
-                                Get in touch
-                                <span>↗</span>
-                            </a>
-
-                        </div>
-
-                        <div className="home-bottom">
-                            <div className="home-bottom-item">
-                                <span className="bottom-label">SPECIALIZATION</span>
-                                <span className="bottom-value">FRONTEND DEVELOPMENT</span>
-                            </div>
-
-                            <div className="home-bottom-item">
-                                <span className="bottom-label">LOCATION</span>
-                                <span className="bottom-value">UZBEKISTAN</span>
-                            </div>
-                        </div>
-
-                    </motion.div>
-                </SectionReveal>
-
-                {/* RIGHT IMAGE */}
-                <SectionReveal>
-                    <motion.div
-                        className="home-right"
-                        initial={{ opacity: 0, x: 40 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 1 }}
-                        viewport={{ once: true }}
-                    >
-
-                        <div className="home-image-wrapper">
-
-                            <div className="image-gold-frame"></div>
-
-                            <div className="image-card">
-                                <img
-                                    src={img}
-                                    alt="Adhamjon Sodiqov"
-                                />
-
-                                <div className="image-gradient"></div>
-
-                                <div className="image-top-label">
-                                    <span>01 — PERSONAL IDENTITY</span>
-                                    <span>2026</span>
-                                </div>
-
-                                <div className="image-content">
-                                    <span>CREATIVE MINDSET</span>
-                                    <h2>BUILD.</h2>
-                                    <h2 className="image-gold-text">CREATE.</h2>
-                                </div>
-                            </div>
-
-                            <div className="image-floating-card">
-                                <span className="floating-star">✦</span>
-                                <div>
-                                    <span className="floating-title">DESIGN</span>
-                                    <span className="floating-subtitle">
-                                        WITH PURPOSE.
-                                    </span>
-                                </div>
-                            </div>
-
-                            <div className="image-side-text">
-                                ADHAMJON SODIQOV — DEVELOPER
-                            </div>
-
-                        </div>
-
-                    </motion.div>
-                </SectionReveal>
-
+            {/* Fullscreen background image */}
+            <div className="home-background">
+                <img src={heroImage} alt="Fon rasmi" />
             </div>
 
-            {/* SCROLL */}
-            <a href="#about" className="home-scroll">
-                <span>SCROLL TO DISCOVER</span>
-                <ArrowDown size={15} />
-            </a>
+            {/* Dark overlays */}
+            <div className="home-overlay" />
+            <div className="home-vignette" />
 
-            <div className="home-decoration">
-                ADHAM / 001
+            {/* Small top information */}
+            <div className="home-top">
+                <span className="home-top-label">SHAXSIY PORTFOLIO</span>
+                <span className="home-top-year">2026</span>
             </div>
 
+            {/* Center content */}
+            <div className="home-content">
+                <motion.div
+                    className="home-eyebrow"
+                    initial={{ opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.7, delay: 0.2 }}
+                >
+                    <span className="home-eyebrow-line" />
+                    SALOM, MEN
+                    <span className="home-eyebrow-line" />
+                </motion.div>
+
+                <motion.h1
+                    className="home-title"
+                    initial={{ opacity: 0, y: 35 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.9, delay: 0.35 }}
+                >
+                    ADHAMJON
+                    <span>SODIQOV.</span>
+                </motion.h1>
+
+                <motion.p
+                    className="home-role"
+                    initial={{ opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.7, delay: 0.65 }}
+                >
+                    FRONTEND DASTURCHI
+                </motion.p>
+
+                <motion.a
+                    href="#portfolio"
+                    className="home-cta"
+                    initial={{ opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.7, delay: 0.8 }}
+                >
+                    <span>Loyihalarimni ko‘rish</span>
+                    <ArrowUpRight size={17} strokeWidth={1.8} />
+                </motion.a>
+            </div>
+
+            {/* Bottom information */}
+            <div className="home-bottom">
+                <span className="home-location">O‘ZBEKISTON</span>
+
+                <a href="#about" className="home-scroll">
+                    <span>PASTGA SURING</span>
+                    <ArrowDown size={15} strokeWidth={1.5} />
+                </a>
+
+                <span className="home-index">01 / 05</span>
+            </div>
         </section>
     );
 };

@@ -143,7 +143,7 @@ export default function Footer() {
                         © {new Date().getFullYear()}{" "}
                         <span>ADHAMJON SODIQOV</span>
                         <span className="copyright-dot">.</span>
-                        All rights reserved.
+                        {" "}All rights reserved.
                     </p>
 
                     <button
@@ -156,6 +156,7 @@ export default function Footer() {
                     </button>
                 </div>
 
+                {/* FOOTER INDEX */}
                 <div className="footer-index">
                     <span>DESIGNED WITH PURPOSE.</span>
                     <span>ADAM / 001</span>

@@ -1,125 +1,169 @@
 
 import React from "react";
-import "./About.css";
-import img2 from "../pages/photos/its me.jpg";
 import { motion } from "framer-motion";
-import { useTranslation } from "react-i18next";
+import { ArrowUpRight, Sparkles } from "lucide-react";
+
+import "./About.css";
+import portraitImage from "../pages/photos/its me.jpg";
+import heroImage from "../pages/photos/adam-bmw.jpg";
+
+const principles = [
+    {
+        number: "01",
+        title: "Doimiy rivojlanish",
+        description:
+            "Har kuni yangi bilimlarni o‘rganish va o‘z ustimda ishlashga intilaman.",
+    },
+    {
+        number: "02",
+        title: "Ijodiy yondashuv",
+        description:
+            "Har bir loyihaga o‘ziga xos g‘oya va kreativ yechim bilan yondashaman.",
+    },
+    {
+        number: "03",
+        title: "Aniqlik va sifat",
+        description:
+            "Men uchun chiroyli dizayn bilan birga sifatli va qulay ishlash ham muhim.",
+    },
+];
 
 export default function About() {
-    const { t } = useTranslation();
-
-    const cards = [
-        {
-            number: "01",
-            icon: "✦",
-            title: t("about.card1.title"),
-            desc: t("about.card1.desc"),
-        },
-        {
-            number: "02",
-            icon: "◎",
-            title: t("about.card2.title"),
-            desc: t("about.card2.desc"),
-        },
-        {
-            number: "03",
-            icon: "↗",
-            title: t("about.card3.title"),
-            desc: t("about.card3.desc"),
-        },
-    ];
-
-    const stories = [1, 2, 3, 4, 5, 6];
-
     return (
         <section className="about" id="about">
-            <div className="about-bg" />
-
             <div className="about-container">
 
-                {/* LEFT CONTENT */}
+                {/* SECTION HEADER */}
                 <motion.div
-                    className="about-left"
-                    initial={{ opacity: 0, x: -40 }}
-                    whileInView={{ opacity: 1, x: 0 }}
+                    className="about-heading"
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8 }}
-                    viewport={{ once: true, amount: 0.2 }}
+                    viewport={{ once: true }}
                 >
-                    <span className="about-label">01 — ABOUT ME</span>
+                    <span className="about-label">
+                        02 — MEN HAQIMDA
+                    </span>
 
                     <h2 className="about-title">
-                        {t("about.title")}
-                        <span>.</span>
+                        Men haqimda<span>.</span>
                     </h2>
 
-                    {/* CARDS */}
+                    <p className="about-intro">
+                        G‘oyalarni zamonaviy raqamli tajribaga aylantirishni
+                        yoqtiradigan yosh dasturchiman.
+                    </p>
+                </motion.div>
+
+                {/* TWO IMAGES */}
+                <div className="about-gallery">
+
+                    <motion.div
+                        className="about-portrait"
+                        initial={{ opacity: 0, y: 40 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8 }}
+                        viewport={{ once: true }}
+                    >
+                        <img
+                            src={portraitImage}
+                            alt="Adhamjon Sodiqov portreti"
+                        />
+
+                        <div className="about-photo-number">01 / 02</div>
+
+                        <div className="about-photo-name">
+                            ADHAMJON SODIQOV
+                        </div>
+                    </motion.div>
+
+                    <motion.div
+                        className="about-secondary"
+                        initial={{ opacity: 0, y: 50 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.9, delay: 0.15 }}
+                        viewport={{ once: true }}
+                    >
+                        <img
+                            src={heroImage}
+                            alt="Adhamjon — shaxsiy portfolio"
+                        />
+
+                        <div className="about-secondary-overlay" />
+
+                        <div className="about-secondary-content">
+                            <span>02 / 02</span>
+                            <h3>Orzular katta.</h3>
+                            <p>Harakat esa bugundan boshlanadi.</p>
+                        </div>
+                    </motion.div>
+
+                </div>
+
+                {/* ABOUT DESCRIPTION */}
+                <motion.div
+                    className="about-description"
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8 }}
+                    viewport={{ once: true }}
+                >
+                    <div className="about-description-heading">
+                        <Sparkles size={19} strokeWidth={1.5} />
+                        <span>MENING QARASHLARIM</span>
+                    </div>
+
+                    <p>
+                        Men Adhamjon Sodiqov — zamonaviy veb-texnologiyalar,
+                        dasturlash va yangi g‘oyalar bilan ishlashga qiziqaman.
+                        Asosiy yo‘nalishim — Frontend dasturlash. Men nafaqat
+                        ishlaydigan, balki foydalanuvchiga qulay va estetik
+                        ko‘rinishga ega loyihalar yaratishga intilaman.
+                    </p>
+
+                    <p>
+                        Maqsadim — bilim va tajribamni doimiy oshirib,
+                        xalqaro darajadagi loyihalarda ishtirok etish hamda
+                        kelajakda o‘z IT kompaniyamni tashkil etish.
+                    </p>
+                </motion.div>
+
+                {/* PRINCIPLES */}
+                <div className="about-principles">
+                    <div className="about-principles-heading">
+                        <span>MEN UCHUN MUHIM</span>
+                        <span>03 TA TAMOYIL</span>
+                    </div>
+
                     <div className="about-cards">
-                        {cards.map((card, index) => (
+                        {principles.map((item, index) => (
                             <motion.div
                                 className="about-card"
-                                key={card.number}
+                                key={item.number}
                                 initial={{ opacity: 0, y: 25 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 transition={{
-                                    duration: 0.5,
+                                    duration: 0.6,
                                     delay: index * 0.12,
                                 }}
                                 viewport={{ once: true }}
                             >
-                                <div className="about-card-top">
-                                    <span className="about-card-number">
-                                        {card.number}
-                                    </span>
-                                    <span className="about-card-icon">
-                                        {card.icon}
-                                    </span>
-                                </div>
+                                <span className="about-card-number">
+                                    {item.number}
+                                </span>
 
-                                <h3>{card.title}</h3>
-                                <p>{card.desc}</p>
+                                <h3>{item.title}</h3>
+                                <p>{item.description}</p>
+
+                                <ArrowUpRight
+                                    className="about-card-arrow"
+                                    size={20}
+                                    strokeWidth={1.5}
+                                />
                             </motion.div>
                         ))}
                     </div>
-
-                    {/* STORY */}
-                    <motion.div
-                        className="about-text"
-                        initial={{ opacity: 0, y: 25 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.7 }}
-                        viewport={{ once: true }}
-                    >
-                        {stories.map((number) => (
-                            <p key={number}>
-                                {t(`about.story${number}`)}
-                            </p>
-                        ))}
-                    </motion.div>
-                </motion.div>
-
-                {/* RIGHT IMAGE */}
-                <motion.div
-                    className="about-right"
-                    initial={{ opacity: 0, scale: 0.92 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.9 }}
-                    viewport={{ once: true }}
-                >
-                    <div className="image-frame">
-                        <img src={img2} alt="Adhamjon Sodiqov" />
-
-                        <div className="image-overlay" />
-
-                        <span className="image-index">
-                            PERSONAL PROFILE / 001
-                        </span>
-                    </div>
-
-                    <div className="about-image-caption">
-                        <span>ADHAMJON SODIQOV</span>
-                        <span>CREATIVE MINDSET.</span>
-                    </div>
-                </motion.div>
+                </div>
 
             </div>
         </section>

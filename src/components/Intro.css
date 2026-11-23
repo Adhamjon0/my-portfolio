@@ -1,15 +1,20 @@
+/* ========================================
+   INTRO — PREMIUM BLACK / WHITE
+======================================== */
+
 .intro {
     position: relative;
     isolation: isolate;
     overflow: hidden;
 
-    min-height: 100vh;
     width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
 
     display: flex;
     align-items: center;
 
-    padding: 120px 25px 70px;
+    padding: 120px 25px 80px;
 
     background: #080808;
     color: #fff;
@@ -19,17 +24,20 @@
     position: absolute;
     top: 0;
     right: -10%;
-    width: 650px;
-    height: 650px;
+
+    width: 600px;
+    height: 600px;
 
     background: radial-gradient(circle,
-            rgba(212, 175, 55, 0.09),
+            rgba(255, 255, 255, 0.055),
             transparent 70%);
 
-    filter: blur(45px);
+    filter: blur(50px);
     pointer-events: none;
     z-index: -1;
 }
+
+/* CONTAINER */
 
 .intro-container {
     position: relative;
@@ -42,173 +50,144 @@
     display: grid;
     grid-template-columns: 1.1fr 0.9fr;
     align-items: center;
-    gap: 35px;
+    gap: 65px;
 }
 
-/* LEFT */
+/* LEFT CONTENT */
 
-.intro-left {
-    max-width: 650px;
+.intro-content {
+    max-width: 700px;
 }
 
 .intro-greeting {
     display: block;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
 
-    color: #999;
-    font-size: 12px;
-    font-weight: 600;
+    color: #888;
+    font-size: 11px;
+    font-weight: 700;
     letter-spacing: 4px;
 }
 
 .intro-name {
     margin: 0;
 
-    font-size: clamp(60px, 7vw, 95px);
+    color: #fff;
+    font-size: clamp(60px, 7.5vw, 95px);
     font-weight: 800;
     letter-spacing: -5px;
-    line-height: 1.02;
+    line-height: 0.98;
 }
 
 .intro-name span {
-    color: #d4af37;
+    color: #777;
 }
 
 .intro-role {
-    min-height: 35px;
-    margin-top: 25px;
-}
+    margin-top: 27px;
 
-.intro-type {
-    color: #d4af37;
-    font-size: 20px;
+    color: #fff;
+    font-size: 17px;
     font-weight: 600;
+    letter-spacing: 1px;
 }
 
 .intro-desc {
-    margin: 18px 0 30px;
+    max-width: 400px;
+    margin: 15px 0 0;
 
-    color: #999;
+    color: #888;
     font-size: 14px;
-    line-height: 1.7;
+    line-height: 1.8;
 }
 
-/* BUTTON */
+/* RIGHT IMAGE */
 
-.intro-primary-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 15px;
-
-    padding: 15px 22px;
-
-    border: 1px solid #d4af37;
-    border-radius: 3px;
-
-    background: #d4af37;
-    color: #080808;
-
-    font-family: inherit;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-
-    cursor: pointer;
-    transition: 0.3s ease;
-}
-
-.intro-primary-btn:hover {
-    background: transparent;
-    color: #d4af37;
-}
-
-.intro-primary-btn svg {
-    font-size: 16px;
-    transition: transform 0.3s ease;
-}
-
-.intro-primary-btn:hover svg {
-    transform: translateY(4px);
-}
-
-/* RIGHT */
-
-.intro-right {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.intro-visual {
+.intro-image-wrapper {
     position: relative;
 
     width: 100%;
-    max-width: 500px;
-    aspect-ratio: 1;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    max-width: 440px;
+    margin-left: auto;
 }
 
-.intro-visual-circle {
-    position: absolute;
-
-    width: 78%;
-    aspect-ratio: 1;
-
-    border: 1px solid rgba(212, 175, 55, 0.2);
-    border-radius: 50%;
-
-    box-shadow: 0 0 70px rgba(212, 175, 55, 0.04);
-}
-
-.intro-animation {
+.intro-image {
     position: relative;
-    z-index: 2;
 
     width: 100%;
-    max-width: 430px;
+    aspect-ratio: 4 / 5;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: #151515;
 }
 
-.intro-visual-caption {
+.intro-image::after {
+    content: "";
+
     position: absolute;
-    bottom: 3%;
-    left: 50%;
-    transform: translateX(-50%);
+    inset: 0;
 
-    width: max-content;
+    background: linear-gradient(180deg,
+            transparent 65%,
+            rgba(0, 0, 0, 0.25));
 
-    color: #777;
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 3px;
+    pointer-events: none;
 }
 
-/* TABLET */
+.intro-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center 35%;
+
+    filter: grayscale(100%);
+    transition:
+        transform 0.8s ease,
+        filter 0.8s ease;
+}
+
+.intro-image:hover img {
+    transform: scale(1.035);
+    filter: grayscale(35%);
+}
+
+/* ========================================
+   TABLET
+======================================== */
 
 @media (max-width: 950px) {
     .intro-container {
-        grid-template-columns: 1fr 0.8fr;
-        gap: 15px;
+        grid-template-columns: 1fr 0.85fr;
+        gap: 35px;
     }
 
     .intro-name {
         font-size: clamp(55px, 7vw, 75px);
     }
+
+    .intro-image-wrapper {
+        max-width: 380px;
+    }
 }
 
-/* MOBILE */
+/* ========================================
+   MOBILE
+======================================== */
 
 @media (max-width: 700px) {
     .intro {
         min-height: auto;
-        padding: 125px 22px 60px;
+        padding: 125px 22px 65px;
     }
 
     .intro-container {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 38px;
     }
 
     .intro-name {
@@ -216,39 +195,47 @@
         letter-spacing: -3px;
     }
 
-    .intro-right {
-        margin-top: 10px;
+    .intro-role {
+        margin-top: 22px;
+        font-size: 15px;
     }
 
-    .intro-visual {
+    .intro-desc {
+        font-size: 13px;
+    }
+
+    .intro-image-wrapper {
+        width: 85%;
         max-width: 400px;
-    }
-
-    .intro-type {
-        font-size: 18px;
+        margin: 0 auto;
     }
 }
 
+/* SMALL MOBILE */
+
 @media (max-width: 420px) {
     .intro {
-        padding: 110px 18px 50px;
+        padding: 110px 18px 55px;
     }
 
     .intro-name {
         font-size: 52px;
     }
 
-    .intro-desc {
-        font-size: 13px;
+    .intro-image-wrapper {
+        width: 100%;
+        max-width: 340px;
     }
 }
+
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
 
     .intro *,
     .intro *::before,
     .intro *::after {
-        animation: none !important;
         transition: none !important;
+        animation: none !important;
     }
 }

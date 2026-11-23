@@ -1,87 +1,78 @@
 
-import React, { useEffect, useState } from "react";
-import "./Intro.css";
-import { TypeAnimation } from "react-type-animation";
-import Lottie from "lottie-react";
-import devAnimation from "../assets/dev.json";
+import React from "react";
 import { motion } from "framer-motion";
-import { FiArrowDown } from "react-icons/fi";
+import "./Intro.css";
 
 export default function Intro() {
-    const [start, setStart] = useState(false);
-
-    useEffect(() => {
-        const timer = setTimeout(() => setStart(true), 500);
-        return () => clearTimeout(timer);
-    }, []);
-
     return (
         <section className="intro" id="home">
             <div className="intro-bg" />
 
             <div className="intro-container">
-                <motion.div
-                    className="intro-left"
-                    initial={{ opacity: 0, x: -35 }}
-                    animate={start ? { opacity: 1, x: 0 } : {}}
-                    transition={{ duration: 0.8 }}
-                >
-                    <span className="intro-greeting">
-                        HELLO, I'M
-                    </span>
 
-                    <h1 className="intro-name">
+                <motion.div
+                    className="intro-content"
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.9, ease: "easeOut" }}
+                >
+                    <motion.span
+                        className="intro-greeting"
+                        initial={{ opacity: 0, y: 15 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6, delay: 0.2 }}
+                    >
+                        SALOM, MEN
+                    </motion.span>
+
+                    <motion.h1
+                        className="intro-name"
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8, delay: 0.35 }}
+                    >
                         Adhamjon
                         <br />
                         <span>Sodiqov.</span>
-                    </h1>
+                    </motion.h1>
 
-                    <div className="intro-role">
-                        {start && (
-                            <TypeAnimation
-                                sequence={[
-                                    "Frontend Developer",
-                                    1500,
-                                    "React Developer",
-                                    1500,
-                                    "UI/UX Enthusiast",
-                                    1500,
-                                ]}
-                                speed={55}
-                                deletionSpeed={70}
-                                repeat={Infinity}
-                                className="intro-type"
-                            />
-                        )}
-                    </div>
+                    <motion.div
+                        className="intro-role"
+                        initial={{ opacity: 0, y: 15 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.7, delay: 0.55 }}
+                    >
+                        Frontend Developer
+                    </motion.div>
 
-                    <p className="intro-desc">
-                        Building modern digital experiences.
-                    </p>
-                    
+                    <motion.p
+                        className="intro-desc"
+                        initial={{ opacity: 0, y: 15 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.7, delay: 0.7 }}
+                    >
+                        Zamonaviy va qulay web-saytlar yarataman.
+                    </motion.p>
                 </motion.div>
 
                 <motion.div
-                    className="intro-right"
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={start ? { opacity: 1, scale: 1 } : {}}
-                    transition={{ duration: 1 }}
+                    className="intro-image-wrapper"
+                    initial={{ opacity: 0, scale: 0.92, y: 25 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    transition={{
+                        duration: 1,
+                        delay: 0.4,
+                        ease: "easeOut"
+                    }}
                 >
-                    <div className="intro-visual">
-                        <div className="intro-visual-circle" />
-
-                        <div className="intro-animation">
-                            <Lottie
-                                animationData={devAnimation}
-                                loop
-                            />
-                        </div>
-
-                        <span className="intro-visual-caption">
-                            CODE · CREATE · INNOVATE
-                        </span>
+                    <div className="intro-image">
+                        <img
+                            src="/images/intro.jpg"
+                            alt="Adhamjon Sodiqov"
+                        />
                     </div>
                 </motion.div>
+
             </div>
         </section>
     );

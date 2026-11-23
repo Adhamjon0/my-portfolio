@@ -1,22 +1,23 @@
 /* ========================================
-   FOOTER — BLACK / WHITE / GOLD
+   ADHAM PORTFOLIO — PREMIUM FOOTER
+   BLACK × WHITE
 ======================================== */
 
 .footer {
     position: relative;
-    overflow: hidden;
     isolation: isolate;
+    overflow: hidden;
 
     width: 100%;
     padding: 90px 25px 25px;
 
     background: #080808;
-    color: #ffffff;
+    color: #fff;
 
-    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-/* Background glow */
+/* BACKGROUND GLOW */
 
 .footer-glow {
     position: absolute;
@@ -27,7 +28,7 @@
     height: 350px;
 
     background: radial-gradient(circle,
-            rgba(212, 175, 55, 0.09),
+            rgba(255, 255, 255, 0.055),
             transparent 70%);
 
     filter: blur(45px);
@@ -35,12 +36,11 @@
     z-index: -1;
 }
 
-/* ========================================
-   CONTAINER
-======================================== */
+/* CONTAINER */
 
 .footer-container {
     position: relative;
+    width: 100%;
     max-width: 1250px;
     margin: 0 auto;
 }
@@ -63,16 +63,19 @@
 .footer-section-label {
     display: block;
 
-    color: #d4af37;
+    color: rgba(255, 255, 255, 0.48);
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 2.5px;
 }
 
+/* LOGO */
+
 .footer-logo {
     margin: 15px 0 10px;
 
-    color: #ffffff;
+    color: #fff;
+    font-family: "Manrope", sans-serif;
     font-size: clamp(42px, 6vw, 65px);
     font-weight: 900;
     letter-spacing: -3px;
@@ -80,19 +83,21 @@
 }
 
 .footer-logo span {
-    color: #d4af37;
+    color: rgba(255, 255, 255, 0.42);
 }
+
+/* DESCRIPTION */
 
 .footer-description {
     max-width: 400px;
     margin: 0;
 
-    color: #999999;
+    color: #999;
     font-size: 14px;
     line-height: 1.8;
 }
 
-/* Quote */
+/* QUOTE */
 
 .footer-message {
     max-width: 390px;
@@ -109,7 +114,7 @@
 }
 
 .footer-message p span {
-    color: #ffffff;
+    color: #fff;
 }
 
 /* ========================================
@@ -121,7 +126,7 @@
     height: 1px;
 
     background: linear-gradient(90deg,
-            rgba(212, 175, 55, 0.4),
+            rgba(255, 255, 255, 0.28),
             rgba(255, 255, 255, 0.08),
             transparent);
 }
@@ -142,7 +147,7 @@
 .footer-social-info p {
     margin: 10px 0 0;
 
-    color: #888888;
+    color: #888;
     font-size: 13px;
 }
 
@@ -167,8 +172,8 @@
     align-items: center;
     justify-content: center;
 
-    border: 1px solid rgba(255, 255, 255, 0.13);
-    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
 
     background: rgba(255, 255, 255, 0.025);
 
@@ -176,13 +181,17 @@
     font-size: 17px;
 
     text-decoration: none;
-    transition: all 0.3s ease;
+
+    transition:
+        color 0.3s ease,
+        border-color 0.3s ease,
+        background 0.3s ease;
 }
 
 .social-link:hover {
-    color: #d4af37;
-    border-color: #d4af37;
-    background: rgba(212, 175, 55, 0.07);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.1);
 }
 
 .social-arrow {
@@ -190,12 +199,15 @@
     top: 4px;
     right: 4px;
 
-    color: #d4af37;
+    color: #fff;
     font-size: 10px;
 
     opacity: 0;
     transform: translate(-3px, 3px);
-    transition: all 0.3s ease;
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
 }
 
 .social-link:hover .social-arrow {
@@ -219,21 +231,21 @@
 .copyright {
     margin: 0;
 
-    color: #777777;
+    color: #777;
     font-size: 11px;
     letter-spacing: 0.3px;
 }
 
 .copyright span:first-of-type {
-    color: #ffffff;
+    color: #fff;
     font-weight: 700;
 }
 
 .copyright-dot {
-    color: #d4af37;
+    color: rgba(255, 255, 255, 0.5);
 }
 
-/* Back to top */
+/* BACK TO TOP */
 
 .back-to-top {
     display: flex;
@@ -245,24 +257,26 @@
     border: none;
     background: transparent;
 
-    color: #aaaaaa;
+    color: #aaa;
     font-family: inherit;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.5px;
 
     cursor: pointer;
+
     transition: color 0.3s ease;
 }
 
 .back-to-top svg {
-    color: #d4af37;
+    color: #fff;
     font-size: 16px;
+
     transition: transform 0.3s ease;
 }
 
 .back-to-top:hover {
-    color: #ffffff;
+    color: #fff;
 }
 
 .back-to-top:hover svg {
@@ -279,9 +293,10 @@
     gap: 15px;
 
     padding-top: 17px;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
 
-    color: #555555;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+    color: #555;
     font-size: 9px;
     font-weight: 600;
     letter-spacing: 2px;
@@ -290,6 +305,24 @@
 /* ========================================
    TABLET
 ======================================== */
+
+@media (max-width: 900px) {
+    .footer {
+        padding: 75px 25px 25px;
+    }
+
+    .footer-top {
+        gap: 30px;
+    }
+
+    .footer-message {
+        max-width: 320px;
+    }
+
+    .footer-middle {
+        gap: 25px;
+    }
+}
 
 @media (max-width: 768px) {
     .footer {
@@ -330,6 +363,11 @@
         padding: 60px 18px 20px;
     }
 
+    .footer-glow {
+        width: 280px;
+        height: 250px;
+    }
+
     .footer-logo {
         font-size: 48px;
     }
@@ -368,8 +406,35 @@
     }
 }
 
+/* SMALL MOBILE */
+
+@media (max-width: 360px) {
+    .footer {
+        padding-right: 15px;
+        padding-left: 15px;
+    }
+
+    .footer-logo {
+        font-size: 43px;
+    }
+
+    .socials {
+        gap: 8px;
+    }
+
+    .social-link {
+        width: 39px;
+        height: 39px;
+    }
+
+    .footer-index {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+}
+
 /* ========================================
-   REDUCED MOTION
+   ACCESSIBILITY
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -377,6 +442,7 @@
     .footer *,
     .footer *::before,
     .footer *::after {
-        transition-duration: 0.01ms !important;
+        animation: none !important;
+        transition: none !important;
     }
 }

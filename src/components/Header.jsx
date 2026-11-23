@@ -61,7 +61,7 @@ export default function Header() {
         return () => observer.disconnect();
     }, [navItems]);
 
-    // Close mobile menu with Escape
+    // Close menu with Escape
     useEffect(() => {
         const handleKeyDown = (event) => {
             if (event.key === "Escape") {
@@ -76,12 +76,21 @@ export default function Header() {
         };
     }, []);
 
+    // Prevent background scrolling when mobile menu is open
+    useEffect(() => {
+        document.body.style.overflow = menuOpen ? "hidden" : "";
+
+        return () => {
+            document.body.style.overflow = "";
+        };
+    }, [menuOpen]);
+
     const changeLanguage = (event) => {
         i18n.changeLanguage(event.target.value);
     };
 
     return (
-        <header className="header">
+        <header className={`header ${menuOpen ? "header-menu-open" : ""}`}>
             <div className="header-container">
 
                 {/* LOGO */}
@@ -93,7 +102,7 @@ export default function Header() {
                     ADAM<span>.</span>
                 </button>
 
-                {/* NAVIGATION */}
+                {/* DESKTOP NAVIGATION */}
                 <nav className={`nav ${menuOpen ? "active" : ""}`}>
                     <ul className="nav-list">
                         {navItems.map((item, index) => (
@@ -106,7 +115,8 @@ export default function Header() {
                                     <span className="nav-number">
                                         0{index + 1}
                                     </span>
-                                    {item.label}
+
+                                    <span>{item.label}</span>
                                 </button>
                             </li>
                         ))}
@@ -114,8 +124,6 @@ export default function Header() {
 
                     {/* LANGUAGE SELECTOR */}
                     <div className="lang-item">
-                        <FiChevronDown className="lang-arrow" />
-
                         <select
                             value={i18n.language?.split("-")[0] || "uz"}
                             onChange={changeLanguage}
@@ -126,6 +134,8 @@ export default function Header() {
                             <option value="fr">FR</option>
                             <option value="ru">RU</option>
                         </select>
+
+                        <FiChevronDown className="lang-arrow" />
                     </div>
                 </nav>
 
