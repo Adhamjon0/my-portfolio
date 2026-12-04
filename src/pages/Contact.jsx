@@ -1,6 +1,7 @@
 
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
+
 import {
     Camera,
     Send,
@@ -18,10 +19,11 @@ import {
 import "./Contact.css";
 import avatar from "../pages/photos/avatar.jpg";
 
+// SOCIAL MEDIA LINKS
 const socials = [
     {
         name: "Instagram",
-        href: "https://instagram.com/adam.dev18",
+        href: "https://instagram.com/the.adamverse",
         icon: Camera,
     },
     {
@@ -46,7 +48,7 @@ const socials = [
     },
     {
         name: "Email",
-        href: "mailto:adhamjonsodiqov03@gmail.com",
+        href: "https://mail.google.com/mail/?view=cm&fs=1&to=adhamjonsodiqov03@gmail.com",
         icon: Mail,
     },
     {
@@ -177,7 +179,11 @@ const Contact = () => {
                 >
                     <p>{t("contact.bottomText")}</p>
 
-                    <a href="mailto:adhamjonsodiqov03@gmail.com">
+                    <a
+                        href="https://mail.google.com/mail/?view=cm&fs=1&to=adhamjonsodiqov03@gmail.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
                         {t("contact.button")}
                         <ArrowUpRight size={17} />
                     </a>
