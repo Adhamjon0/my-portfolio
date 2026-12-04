@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 
@@ -7,8 +8,9 @@ import Intro from "./components/Intro";
 
 import Home from "./pages/Home";
 import About from "./pages/About";
-import Skills from "./pages/Skills";
+import Services from "./pages/Services";
 import Portfolio from "./pages/Portfolio";
+import Skills from "./pages/Skills";
 import Contact from "./pages/Contact";
 
 import "./i18n";
@@ -47,6 +49,8 @@ function AppContent() {
           <About />
         </section>
 
+        <Services />
+
         <section id="portfolio">
           <Portfolio />
         </section>
@@ -54,8 +58,6 @@ function AppContent() {
         <section id="skills">
           <Skills />
         </section>
-
-
 
         <section id="contact">
           <Contact />

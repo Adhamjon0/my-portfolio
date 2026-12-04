@@ -1,18 +1,18 @@
 
-import React, { useState } from "react";
 import { motion } from "framer-motion";
-
+import { useTranslation } from "react-i18next";
 import {
-    MessageCircle,
-    Send,
-    Code2,
-    Mail,
-    MapPin,
-    Phone,
-    ArrowUpRight,
-    MoveUpRight,
     Camera,
+    Send,
+    MessageCircle,
+    Code2,
     Users,
+    Mail,
+    BriefcaseBusiness,
+    ArrowUpRight,
+    MapPin,
+    Globe,
+    Sparkles,
 } from "lucide-react";
 
 import "./Contact.css";
@@ -21,352 +21,171 @@ import avatar from "../pages/photos/avatar.jpg";
 const socials = [
     {
         name: "Instagram",
+        href: "https://instagram.com/adam.dev18",
         icon: Camera,
-        link: "https://instagram.com/adam.dev18",
-    },
-    {
-        name: "WhatsApp",
-        icon: MessageCircle,
-        link: "https://wa.me/998917077291",
     },
     {
         name: "Telegram",
+        href: "https://t.me/the_adhamjon",
         icon: Send,
-        link: "https://t.me/the_adhamjon",
+    },
+    {
+        name: "WhatsApp",
+        href: "https://wa.me/998917077291",
+        icon: MessageCircle,
     },
     {
         name: "GitHub",
+        href: "https://github.com/Adhamjon0",
         icon: Code2,
-        link: "https://github.com/Adhamjon0",
     },
     {
         name: "Facebook",
+        href: "https://www.facebook.com/adhamjon.sodiqov.2025/",
         icon: Users,
-        link: "https://www.facebook.com/adhamjon.sodiqov.2025/",
+    },
+    {
+        name: "Email",
+        href: "mailto:adhamjonsodiqov03@gmail.com",
+        icon: Mail,
+    },
+    {
+        name: "LinkedIn",
+        href: "https://www.linkedin.com/in/adhamjon-sodiqov-547371299/",
+        icon: BriefcaseBusiness,
     },
 ];
 
-export default function Contact() {
-    const [form, setForm] = useState({
-        name: "",
-        email: "",
-        number: "",
-        message: "",
-    });
-
-    const [errors, setErrors] = useState({});
-    const [status, setStatus] = useState("");
-    const [loading, setLoading] = useState(false);
-
-    const handleChange = (field, value) => {
-        setForm((prev) => ({
-            ...prev,
-            [field]: value,
-        }));
-
-        setErrors((prev) => ({
-            ...prev,
-            [field]: "",
-        }));
-
-        setStatus("");
-    };
-
-    const validateForm = () => {
-        const newErrors = {};
-
-        if (!form.name.trim()) {
-            newErrors.name = "Ismingizni kiriting.";
-        }
-
-        if (!form.email.trim()) {
-            newErrors.email = "Email manzilingizni kiriting.";
-        } else if (
-            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)
-        ) {
-            newErrors.email = "Email manzili noto‘g‘ri.";
-        }
-
-        if (!form.number.trim()) {
-            newErrors.number = "Telefon raqamingizni kiriting.";
-        }
-
-        if (!form.message.trim()) {
-            newErrors.message = "Xabaringizni yozing.";
-        }
-
-        setErrors(newErrors);
-        return Object.keys(newErrors).length === 0;
-    };
-
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-
-        if (!validateForm()) {
-            setStatus("error");
-            return;
-        }
-
-        setLoading(true);
-        setStatus("");
-
-        try {
-            const response = await fetch("/api/contact", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify(form),
-            });
-
-            if (!response.ok) {
-                throw new Error("Xabar yuborilmadi.");
-            }
-
-            setStatus("success");
-
-            setForm({
-                name: "",
-                email: "",
-                number: "",
-                message: "",
-            });
-        } catch (error) {
-            console.error("Contact form error:", error);
-            setStatus("error");
-        } finally {
-            setLoading(false);
-        }
-    };
+const Contact = () => {
+    const { t } = useTranslation();
 
     return (
-        <section className="contact" id="contact">
+        <section className="contact-section" id="contact">
             <div className="contact-container">
 
+                {/* HEADING */}
                 <motion.div
                     className="contact-heading"
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.7 }}
                     viewport={{ once: true }}
+                    transition={{ duration: 0.7 }}
                 >
-                    <span className="contact-label">
-                        06 — BOG‘LANISH
+                    <span className="contact-subtitle">
+                        <Sparkles size={16} />
+                        {t("contact.subtitle")}
                     </span>
 
-                    <h2 className="contact-title">
-                        Keling,
-                        <br />
-                        bog‘lanamiz<span>.</span>
+                    <h2>
+                        {t("contact.titleStart")}{" "}
+                        <span>{t("contact.titleHighlight")}</span>
                     </h2>
 
-                    <div className="contact-heading-bottom">
-                        <p>
-                            Yangi loyiha, hamkorlik yoki shunchaki suhbat
-                            uchun men bilan bog‘lanishingiz mumkin.
-                        </p>
-
-                        <span>ALOQAGA OCHIQMAN</span>
-                    </div>
+                    <p>{t("contact.description")}</p>
                 </motion.div>
 
-                <div className="contact-content">
+                {/* MAIN CARD */}
+                <motion.div
+                    className="contact-content"
+                    initial={{ opacity: 0, y: 40 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.8 }}
+                >
+                    <div className="contact-profile">
 
-                    {/* PROFILE */}
+                        {/* PROFILE IMAGE */}
+                        <div className="contact-avatar">
+                            <img
+                                src={avatar}
+                                alt={t("contact.avatarAlt")}
+                            />
+                        </div>
 
-                    <motion.div
-                        className="contact-card"
-                        initial={{ opacity: 0, x: -35 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.7 }}
-                        viewport={{ once: true }}
-                    >
-                        <div className="contact-profile">
-                            <div className="contact-avatar">
-                                <img src={avatar} alt="Adhamjon Sodiqov" />
-                            </div>
+                        {/* PROFILE INFORMATION */}
+                        <div className="contact-profile-info">
 
-                            <span className="contact-profile-label">
-                                FRONTEND DEVELOPER
+                            <span className="contact-availability">
+                                <span className="availability-dot"></span>
+                                {t("contact.availability")}
                             </span>
 
                             <h3>Adhamjon Sodiqov</h3>
 
-                            <p>
-                                Raqamli g‘oyalarni zamonaviy
-                                veb-loyihalarga aylantiraman.
-                            </p>
-                        </div>
+                            <p>{t("contact.profession")}</p>
 
-                        <div className="contact-divider" />
+                            <div className="contact-details">
 
-                        <div className="contact-info">
-                            <a href="mailto:adhamjonsodiqov03@gmail.com">
-                                <Mail />
-                                <span>adhamjonsodiqov03@gmail.com</span>
-                                <ArrowUpRight className="contact-info-arrow" />
-                            </a>
-
-                            <a href="tel:+998917077291">
-                                <Phone />
-                                <span>+998 91 707 72 91</span>
-                                <ArrowUpRight className="contact-info-arrow" />
-                            </a>
-
-                            <div>
-                                <MapPin />
-                                <span>Samarqand, O‘zbekiston</span>
-                            </div>
-                        </div>
-
-                        <div className="contact-divider" />
-
-                        <div className="contact-social-area">
-                            <span className="contact-social-title">
-                                IJTIMOIY TARMOQLAR
-                            </span>
-
-                            <div className="contact-socials">
-                                {socials.map((social) => {
-                                    const Icon = social.icon;
-
-                                    return (
-                                        <a
-                                            key={social.name}
-                                            href={social.link}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            aria-label={social.name}
-                                            title={social.name}
-                                        >
-                                            <Icon />
-                                            <ArrowUpRight className="social-arrow" />
-                                        </a>
-                                    );
-                                })}
-                            </div>
-                        </div>
-                    </motion.div>
-
-                    {/* FORM */}
-
-                    <motion.div
-                        className="contact-form"
-                        initial={{ opacity: 0, x: 35 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.7 }}
-                        viewport={{ once: true }}
-                    >
-                        <div className="contact-form-heading">
-                            <span>01 / XABAR YUBORISH</span>
-                            <h3>Fikringizni yozing.</h3>
-                            <p>
-                                Quyidagi formani to‘ldiring. Siz bilan
-                                imkon qadar tezroq bog‘lanaman.
-                            </p>
-                        </div>
-
-                        {status === "error" && (
-                            <div className="contact-status error">
-                                Xabar yuborilmadi. Iltimos, qayta urinib ko‘ring.
-                            </div>
-                        )}
-
-                        {status === "success" && (
-                            <div className="contact-status success">
-                                Xabaringiz muvaffaqiyatli yuborildi. Rahmat!
-                            </div>
-                        )}
-
-                        <form onSubmit={handleSubmit} noValidate>
-                            <div className="form-row">
-                                <div className="form-group">
-                                    <label htmlFor="contact-name">Ismingiz</label>
-                                    <input
-                                        id="contact-name"
-                                        type="text"
-                                        placeholder="Ismingizni kiriting"
-                                        value={form.name}
-                                        onChange={(e) =>
-                                            handleChange("name", e.target.value)
-                                        }
-                                        className={errors.name ? "input-error" : ""}
-                                    />
-                                    {errors.name && <small>{errors.name}</small>}
+                                <div>
+                                    <MapPin size={17} />
+                                    <span>{t("contact.location")}</span>
                                 </div>
 
-                                <div className="form-group">
-                                    <label htmlFor="contact-email">Email manzil</label>
-                                    <input
-                                        id="contact-email"
-                                        type="email"
-                                        placeholder="example@gmail.com"
-                                        value={form.email}
-                                        onChange={(e) =>
-                                            handleChange("email", e.target.value)
-                                        }
-                                        className={errors.email ? "input-error" : ""}
-                                    />
-                                    {errors.email && <small>{errors.email}</small>}
+                                <div>
+                                    <Globe size={17} />
+                                    <span>{t("contact.remote")}</span>
                                 </div>
+
                             </div>
+                        </div>
 
-                            <div className="form-group">
-                                <label htmlFor="contact-phone">Telefon raqam</label>
-                                <input
-                                    id="contact-phone"
-                                    type="tel"
-                                    placeholder="+998 90 123 45 67"
-                                    value={form.number}
-                                    onChange={(e) =>
-                                        handleChange("number", e.target.value)
-                                    }
-                                    className={errors.number ? "input-error" : ""}
-                                />
-                                {errors.number && <small>{errors.number}</small>}
-                            </div>
+                        {/* SOCIAL LINKS */}
+                        <div className="contact-social-list">
+                            {socials.map((social, index) => {
+                                const Icon = social.icon;
 
-                            <div className="form-group">
-                                <label htmlFor="contact-message">Xabaringiz</label>
-                                <textarea
-                                    id="contact-message"
-                                    rows="5"
-                                    placeholder="Loyihangiz yoki taklifingiz haqida yozing..."
-                                    value={form.message}
-                                    onChange={(e) =>
-                                        handleChange("message", e.target.value)
-                                    }
-                                    className={errors.message ? "input-error" : ""}
-                                />
-                                {errors.message && <small>{errors.message}</small>}
-                            </div>
+                                return (
+                                    <motion.a
+                                        key={social.name}
+                                        href={social.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label={social.name}
+                                        title={social.name}
+                                        initial={{ opacity: 0, y: 15 }}
+                                        whileInView={{ opacity: 1, y: 0 }}
+                                        viewport={{ once: true }}
+                                        transition={{
+                                            duration: 0.4,
+                                            delay: index * 0.08,
+                                        }}
+                                        whileHover={{
+                                            y: -5,
+                                            scale: 1.08,
+                                        }}
+                                        whileTap={{ scale: 0.95 }}
+                                    >
+                                        <Icon
+                                            size={21}
+                                            strokeWidth={1.8}
+                                        />
+                                    </motion.a>
+                                );
+                            })}
+                        </div>
 
-                            <button
-                                type="submit"
-                                className="contact-submit"
-                                disabled={loading}
-                            >
-                                <span>
-                                    {loading ? "Yuborilmoqda..." : "Xabarni yuborish"}
-                                </span>
-                                <MoveUpRight />
-                            </button>
-                        </form>
-                    </motion.div>
-                </div>
+                    </div>
+                </motion.div>
 
+                {/* BOTTOM */}
                 <motion.div
                     className="contact-bottom"
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
-                    transition={{ duration: 0.7 }}
                     viewport={{ once: true }}
+                    transition={{ duration: 0.7 }}
                 >
-                    <span>HAMKORLIK UCHUN DOIMO OCHIQMAN.</span>
-                    <span>ADHAMJON SODIQOV © 2026</span>
+                    <p>{t("contact.bottomText")}</p>
+
+                    <a href="mailto:adhamjonsodiqov03@gmail.com">
+                        {t("contact.button")}
+                        <ArrowUpRight size={17} />
+                    </a>
                 </motion.div>
 
             </div>
         </section>
     );
-}
+};
+
+export default Contact;

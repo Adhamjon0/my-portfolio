@@ -32,7 +32,7 @@
     display: block;
     object-fit: cover;
     object-position: center 23%;
-    
+
     filter: grayscale(100%) brightness(0.72);
     transform: scale(1.025);
     animation: heroImageReveal 1.8s ease-out both;
@@ -412,5 +412,111 @@
     .home *::after {
         animation: none !important;
         transition: none !important;
+    }
+}
+
+
+/* ========================================
+   HOME ACTION BUTTONS
+======================================== */
+
+.home-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+/* Portfolio button */
+.home-actions .home-cta {
+    margin-top: 0;
+}
+
+/* CV button */
+.home-cv-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+
+    padding: 15px 27px;
+
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 3px;
+
+    color: #fff;
+    background: rgba(255, 255, 255, 0.04);
+
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+    text-decoration: none;
+
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+        color 0.35s ease,
+        background 0.35s ease,
+        border-color 0.35s ease,
+        transform 0.35s ease;
+}
+
+.home-cv-btn svg,
+.home-cv-btn span {
+    position: relative;
+    z-index: 2;
+}
+
+.home-cv-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+    z-index: 1;
+}
+
+.home-cv-btn:hover {
+    color: #080808;
+    border-color: #fff;
+    transform: translateY(-3px);
+}
+
+.home-cv-btn:hover::before {
+    transform: scaleX(1);
+}
+
+.home-cv-btn:active {
+    transform: translateY(-1px);
+}
+
+.home-cv-btn:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 5px;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .home-actions {
+        gap: 12px;
+        margin-top: 25px;
+    }
+
+    .home-cv-btn {
+        padding: 14px 21px;
+        font-size: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .home-cv-btn,
+    .home-cv-btn::before {
+        transition: none;
     }
 }

@@ -2,86 +2,261 @@
     "header": {
         "home": "Bosh sahifa",
         "about": "Men haqimda",
-        "portfolio": "Portfolio",
-        "skills": "Ko'nikmalar",
-        "contact": "Bog'lanish"
+        "services": "Xizmatlar",
+        "portfolio": "Loyihalar",
+        "skills": "Ko‘nikmalar",
+        "contact": "Aloqa",
+        "selectLanguage": "Tilni tanlash",
+        "openMenu": "Menyuni ochish",
+        "closeMenu": "Menyuni yopish",
+        "navigation": "NAVIGATSIYA",
+        "sections": "Bo‘limlar",
+        "sectionCount": "06 BO‘LIM",
+        "interfaceLanguage": "INTERFEYS TILI"
     },
-    "home.downloadCV": "CVni yuklab olish",
     "home": {
-        "tag1": "Frontend Developer",
-        "tag2": "Kelajakdagi tadbirkor",
-        "title": "Salom, men Adhamjon 👋",
-        "description": "Zamonaviy va tezkor web interfeyslar yaratadigan frontend developer. React va JavaScript asosida chiroyli UI/UX yechimlar ustida ishlayman."
+        "imageAlt": "Adhamjon Sodiqov portfoliоsi uchun fon rasmi",
+        "portfolioLabel": "SHAXSIY PORTFOLIO",
+        "greeting": "ASSALOMU ALAYKUM, MEN",
+        "role": "DASTURCHI · TILSHUNOS · TURIZMGA QIZIQUVCHI",
+        "portfolioButton": "Faoliyatim bilan tanishing",
+        "downloadCV": "CV YUKLAB OLISH",
+        "location": "O‘ZBEKISTON · SAMARQAND",
+        "scrollText": "KASHF ETISH UCHUN PASTGA SURING"
     },
     "about": {
-        "title": "Men haqimda ✨",
-        "card1": {
-            "title": "Frontend Developer",
-            "desc": "React, JavaScript, HTML va CSS asosida zamonaviy UI/UX interfeyslar yarataman."
-        },
-        "card2": {
-            "title": "Maqsadli inson",
-            "desc": "Har bir loyihani mukammallik darajasiga olib chiqishga harakat qilaman."
-        },
-        "card3": {
-            "title": "Kelajak rejasi",
-            "desc": "IT va turizmni birlashtirib global raqamli xizmatlar yaratish."
-        },
-        "story1": "Men — Adhamjon Sodiqov, frontend developer sifatida zamonaviy web-interfeyslar yarataman.",
-        "story2": "Maqsadim — foydalanuvchilarda taassurot qoldiradigan professional raqamli mahsulotlar yaratish.",
-        "story3": "React, JavaScript va UI/UX dizayn yordamida haqiqiy loyihalar ustida ishlayman.",
-        "story4": "\"Adam Voyage\" loyihasi orqali mahsulot arxitekturasi va dizayn tizimlarini o'rgandim.",
-        "story5": "Har bir loyiha men uchun yangi tajriba va rivojlanish imkoniyatidir.",
-        "story6": "Kelajakdagi asosiy maqsadim — global IT brendini yaratish."
+        "label": "02 — MEN HAQIMDA",
+        "title": "Men haqimda",
+        "intro": "Ikki kasbiy yo‘nalish, yagona maqsad — bilim, ijodkorlik va muloqot orqali yangi imkoniyatlar yaratish.",
+        "portraitAlt": "Adhamjon Sodiqov portreti",
+        "secondaryAlt": "Adhamjon — shaxsiy portfolio",
+        "secondaryTitle": "Ikki yo‘nalish. Bir maqsad.",
+        "secondaryDescription": "Chegaralar bilim va intilish bilan kengayadi.",
+        "visionTitle": "MENING QARASHLARIM",
+        "paragraph1": "Men Adhamjon Sodiqov — ikki kasbiy yo‘nalishda rivojlanayotgan, texnologiyalar, xorijiy tillar va madaniyatlararo muloqotga qiziqadigan insonman. Faoliyatimning bir yo‘nalishi — veb-dasturlash. Zamonaviy texnologiyalar yordamida kreativ, funksional va foydalanuvchilar uchun qulay raqamli loyihalar yarataman.",
+        "paragraph2": "Ikkinchi kasbiy yo‘nalishim — turizm. Gidlik, tarjimonlik va sayyohlarga xizmat ko‘rsatish sohalarida rivojlanishni maqsad qilganman. Samarqandda yashashim va uning boy tarixiy merosi bilan yaqindan tanishligim O‘zbekistonning madaniyati, tarixi va milliy qadriyatlarini xorijiy mehmonlarga tanishtirishga bo‘lgan qiziqishimni yanada oshiradi.",
+        "paragraph3": "Filologiya va xorijiy tillarni o‘rganish esa bu ikki yo‘nalishimni birlashtiruvchi muhim ko‘prikdir. Men uchun texnologiya — yangi imkoniyatlar yaratish, tillar esa insonlar va madaniyatlar o‘rtasida ko‘prik qurish vositasidir. Kelajakda xalqaro tajriba orttirish, har ikki sohada o‘z o‘rnimni topish va katta maqsadlarim sari izchil harakat qilishni istayman.",
+        "principlesTitle": "MEN UCHUN MUHIM",
+        "principlesCount": "03 TA TAMOYIL",
+        "principles": {
+            "development": {
+                "title": "Doimiy rivojlanish",
+                "description": "Har ikki kasbiy yo‘nalishimda bilim va tajribamni muntazam oshirib, yangi imkoniyatlar sari intilaman."
+            },
+            "communication": {
+                "title": "Muloqot va hamkorlik",
+                "description": "Turli tillar, madaniyatlar va insonlar bilan muloqot qilishni, fikr almashish va yangi tajribalarni qadrlayman."
+            },
+            "quality": {
+                "title": "Ijodkorlik va sifat",
+                "description": "Texnologiyada ham, turizmda ham yangicha yondashuv, mas’uliyat va sifatli natijani muhim deb bilaman."
+            }
+        }
     },
     "portfolio": {
-        "title": "Mening loyihalarim",
-        "subtitle": "Haqiqiy dunyo uchun yaratilgan raqamli yechimlar",
-        "viewProject": "Loyihani ko'rish",
+        "label": "03 — MENING ISHLARIM",
+        "titleLine1": "Tanlangan",
+        "titleLine2": "loyihalarim",
+        "intro": "G‘oyalar, izlanishlar va kod orqali yaratilgan raqamli loyihalarim bilan tanishing.",
+        "projectCount": "{{count}} TA LOYIHA",
+        "footerLeft": "HAR BIR LOYIHA — YANGI TAJRIBA.",
+        "footerRight": "DAVOMI BOR...",
         "projects": {
-            "adamShop": "Mahsulotlarni xarid qilish va sotish uchun elektron tijorat platformasi.",
-            "adamVoyage": "Sayohatlarni bron qilish va yangi manzillarni kashf etish platformasi.",
-            "telegram": "Zamonaviy foydalanuvchi interfeysiga ega real vaqt rejimidagi xabar almashish ilovasi.",
-            "velora": "Moda va turmush tarzi uchun zamonaviy elektron tijorat platformasi.",
-            "adamAvto": "Mashinalarni bron qilish va sotish uchun elektron tijorat platformasi.",
-            "loginForm": "Royxatdan otish formasi.",
-            "adamEstate": "Ko'chmas mulkni sotish va ijaraga berish uchun elektron tijorat platformasi.",
-            "weather": "Modern va zamonaviy havo prezentsatsiyasi."
+            "adamShop": {
+                "category": "ELEKTRON TIJORAT",
+                "description": "Mahsulotlarni ko‘rish, tanlash va xarid qilish uchun yaratilgan zamonaviy onlayn do‘kon."
+            },
+            "adamAvto": {
+                "category": "AVTOMOBIL PLATFORMASI",
+                "description": "Hashamatli avtomobillarni zamonaviy uslubda namoyish etuvchi veb-platforma."
+            },
+            "velora": {
+                "category": "RESTORAN VEB-SAYTI",
+                "description": "Restoran atmosferasi, menyu va xizmatlarini taqdim etuvchi nafis veb-sayt."
+            },
+            "adamEstate": {
+                "category": "KO‘CHMAS MULK",
+                "description": "Ko‘chmas mulk obyektlarini namoyish etish uchun ishlab chiqilgan veb-platforma."
+            },
+            "weather": {
+                "category": "OB-HAVO ILOVASI",
+                "description": "Ob-havo ma’lumotlarini ko‘rish uchun yaratilgan sodda va qulay ilova."
+            }
+        }
+    },
+    "services": {
+        "eyebrow": "MENING XIZMATLARIM",
+        "titleStart": "Siz uchun",
+        "titleHighlight": "nimalar qila olaman?",
+        "description": "Raqamli texnologiyalar va turizm yo‘nalishlarida zamonaviy yechimlar hamda sifatli xizmatlar.",
+        "groups": {
+            "it": {
+                "subtitle": "Raqamli yechimlar",
+                "title": "IT va veb-dasturlash"
+            },
+            "tourism": {
+                "subtitle": "Sayohat va mehmondo‘stlik",
+                "title": "Turizm va sayohat xizmatlari"
+            }
+        },
+        "items": {
+            "website": {
+                "title": "Veb-sayt yaratish",
+                "description": "Biznes va shaxsiy faoliyat uchun zamonaviy, qulay va funksional veb-saytlar yaratish."
+            },
+            "landing": {
+                "title": "Landing page yaratish",
+                "description": "Mahsulot yoki xizmatlarni samarali tanishtiruvchi professional bir sahifali saytlar yaratish."
+            },
+            "responsive": {
+                "title": "Moslashuvchan dizayn",
+                "description": "Saytlarni kompyuter, planshet va mobil qurilmalarga moslashtirish."
+            },
+            "react": {
+                "title": "React dasturlash",
+                "description": "React.js yordamida interaktiv sahifalar va qayta foydalaniladigan komponentlar ishlab chiqish."
+            },
+            "redesign": {
+                "title": "Sayt dizaynini yangilash",
+                "description": "Mavjud saytlarning tashqi ko‘rinishi, tuzilishi va foydalanuvchi tajribasini yaxshilash."
+            },
+            "support": {
+                "title": "Saytni texnik qo‘llab-quvvatlash",
+                "description": "Saytdagi xatolarni tuzatish, ma’lumotlarni yangilash va mavjud funksiyalarni yaxshilash."
+            },
+            "guiding": {
+                "title": "Gidlik xizmati",
+                "description": "Sayyohlarga tarixiy obidalar, diqqatga sazovor joylar va mahalliy madaniyat haqida ma’lumot berish."
+            },
+            "tourOperator": {
+                "title": "Turoperatorlik",
+                "description": "Sayohat dasturlari, turistik yo‘nalishlar va tashriflar rejasini tashkil etish."
+            },
+            "translation": {
+                "title": "Tarjimonlik",
+                "description": "Mahalliy aholi va xorijiy mehmonlar o‘rtasida og‘zaki va yozma muloqotga ko‘maklashish."
+            },
+            "planning": {
+                "title": "Sayohat rejasini tuzish",
+                "description": "Mehmonlarning qiziqishlari va vaqtiga mos individual sayohat dasturlarini tayyorlash."
+            },
+            "accommodation": {
+                "title": "Mehmonxona tanlashda yordam",
+                "description": "Sayyohlar uchun qulay joylashuv va ehtiyojlarga mos turar joy variantlarini topishga ko‘maklashish."
+            },
+            "transport": {
+                "title": "Transportni tashkil etish",
+                "description": "Sayohat davomida mahalliy transport va qatnov masalalarini muvofiqlashtirish."
+            },
+            "consultation": {
+                "title": "Turistik maslahat",
+                "description": "O‘zbekistonning turistik maskanlari, yo‘nalishlari va sayohat imkoniyatlari haqida maslahat berish."
+            },
+            "assistance": {
+                "title": "Mehmonlarga hamrohlik",
+                "description": "Xorijiy mehmonlarga tashrif davomida amaliy yordam ko‘rsatish va ularni qo‘llab-quvvatlash."
+            }
         }
     },
     "skills": {
-        "title": "Mening ko'nikmalarim ⚡"
-    },
-    "contact": {
-        "title": "📩 Men bilan bog'laning",
-        "subtitle": "🚀 Loyihangiz bormi? Birga yaratamiz",
-        "role": "Frontend Developer • UI/UX Designer",
-        "location": "Samarqand, O'zbekiston",
-        "formTitle": "📬 Men bilan bog'laning",
-        "formSubtitle": "✨ Xabar yuboring — tezda javob beraman",
-        "statusError": "⚠️ Barcha maydonlarni to'ldiring",
-        "statusSuccess": "✅ Xabaringiz yuborildi",
-        "name": "👤 Ismingiz",
-        "email": "📧 Email",
-        "phone": "📌 Telefon raqami",
-        "message": "💬 Xabar",
-        "namePlaceholder": "To'liq ismingiz",
-        "emailPlaceholder": "Email manzilingiz",
-        "messagePlaceholder": "O'z fikringizni yozing...",
-        "send": "Yuborish",
-        "alertSuccess": "✅ Xabaringiz muvaffaqiyatli yuborildi!",
-        "alertError": "❌ Xabar yuborilmadi, qayta urinib ko'ring!",
-        "errors": {
-            "name": "Ism kiritilmagan",
-            "email": "Email kiritilmagan",
-            "phone": "Telefon kiritilmagan",
-            "message": "Xabar kiritilmagan"
+        "label": "04 — BILIM, KO‘NIKMA VA QIZIQISHLAR",
+        "titleLine1": "Olti yo‘nalish.",
+        "titleLine2": "Keng imkoniyatlar",
+        "description": "Kasbiy bilimlarim, xorijiy tillar, turizmga qiziqishim va faol hayot tarzim — shaxsiy rivojlanishimning ajralmas qismlari.",
+        "development": "DOIMIY RIVOJLANISH",
+        "footer": "RIVOJLANISH — HAYOT TARZIM.",
+        "count": "06 / 06",
+        "groups": {
+            "frontend": {
+                "title": "Frontend dasturlash",
+                "description": "Zamonaviy, moslashuvchan va foydalanuvchilar uchun qulay veb-saytlar hamda interaktiv interfeyslar yaratish.",
+                "tags": [
+                    "HTML5",
+                    "CSS3",
+                    "JavaScript",
+                    "React.js",
+                    "Moslashuvchan dizayn"
+                ]
+            },
+            "design": {
+                "title": "Dizayn va interfeys",
+                "description": "Estetik ko‘rinish, qulay navigatsiya va foydalanuvchi tajribasiga asoslangan zamonaviy raqamli dizaynlar.",
+                "tags": [
+                    "Figma",
+                    "UI / UX",
+                    "CSS animatsiyalari",
+                    "Framer Motion"
+                ]
+            },
+            "tools": {
+                "title": "Texnologiyalar va vositalar",
+                "description": "Veb-loyihalarni ishlab chiqish, ma’lumotlar bilan ishlash va dasturiy jarayonlarni boshqarishda foydalaniladigan texnologiyalar.",
+                "tags": [
+                    "Vite",
+                    "SCSS",
+                    "Bootstrap",
+                    "Tailwind CSS",
+                    "REST API",
+                    "Git",
+                    "GitHub"
+                ]
+            },
+            "tourism": {
+                "title": "Turizm va gidlik",
+                "description": "O‘zbekistonning tarixiy merosi, diqqatga sazovor maskanlari va milliy madaniyatini xorijiy mehmonlarga tanishtirishga bo‘lgan qiziqish va intilish.",
+                "tags": [
+                    "Turizm",
+                    "Gidlik",
+                    "Tarixiy meros",
+                    "Sayohatni rejalashtirish"
+                ]
+            },
+            "languages": {
+                "title": "Tillar va muloqot",
+                "description": "Xorijiy tillarni o‘rganish, madaniyatlararo muloqot va tarjimonlik orqali insonlar o‘rtasida til ko‘prigini yaratish.",
+                "tags": [
+                    "O‘zbek tili",
+                    "Fransuz tili",
+                    "Ingliz tili",
+                    "Rus tili",
+                    "Tarjimonlik"
+                ]
+            },
+            "sports": {
+                "title": "Sport va faol hayot tarzi",
+                "description": "Jismoniy chiniqish, intizom va qat’iyatni hayotimning muhim qismi deb bilaman. Sport orqali ham jismonan, ham ruhan rivojlanishga intilaman.",
+                "tags": [
+                    "Futbol",
+                    "Kibersport",
+                    "Fitness",
+                    "Kuch mashqlari"
+                ]
+            }
         }
     },
-    "intro": {
-        "type1": "Frontend Developer",
-        "type2": "React Mutaxassisi",
-        "type3": "UI/UX Ishqibozi",
-        "desc": "Zamonaviy, tezkor va chiroyli web interfeyslar yaratadigan frontend developer. React asosida real loyihalar ustida ishlayman."
+    "contact": {
+        "subtitle": "Men bilan bog‘laning",
+        "titleStart": "Keling,",
+        "titleHighlight": "bog‘lanamiz",
+        "description": "Hamkorlik qilish, yangi loyiha boshlash yoki shunchaki fikr almashish uchun men bilan bog‘laning.",
+        "avatarAlt": "Adhamjon Sodiqovning profil rasmi",
+        "availability": "Yangi imkoniyatlarga ochiqman",
+        "profession": "Veb dasturchi va turizm sohasi mutaxassisi",
+        "location": "Samarqand, O‘zbekiston",
+        "remote": "Masofaviy hamkorlikka tayyorman",
+        "bottomText": "Har qanday katta imkoniyat oddiy suhbatdan boshlanadi.",
+        "button": "Bog‘lanish"
+    },
+    "footer": {
+        "thankYou": "TASHRIFINGIZ UCHUN RAHMAT",
+        "description": "Maqsad sari intiling, izlanishdan to‘xtamang va har kuni yangi imkoniyatlar yarating.",
+        "remember": "ESDA TUTING",
+        "quoteStart": "Buyuk dizayn shunchaki ko‘rinmaydi —",
+        "quoteHighlight": " u his qilinadi.",
+        "connect": "MEN BILAN BOG‘LANING",
+        "socialDescription": "Ijtimoiy tarmoqlarda men bilan aloqada bo‘ling.",
+        "rights": "Barcha huquqlar himoyalangan.",
+        "backToTop": "YUQORIGA QAYTISH",
+        "finalText": "MAQSAD BILAN YARATILDI."
     }
 }

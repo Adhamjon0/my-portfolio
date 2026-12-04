@@ -2,86 +2,261 @@
     "header": {
         "home": "Accueil",
         "about": "À propos",
-        "portfolio": "Portfolio",
+        "services": "Services",
+        "portfolio": "Projets",
         "skills": "Compétences",
-        "contact": "Contact"
+        "contact": "Contact",
+        "selectLanguage": "Choisir la langue",
+        "openMenu": "Ouvrir le menu",
+        "closeMenu": "Fermer le menu",
+        "navigation": "NAVIGATION",
+        "sections": "Rubriques",
+        "sectionCount": "06 RUBRIQUES",
+        "interfaceLanguage": "LANGUE DE L’INTERFACE"
     },
-    "home.downloadCV": "Télécharger le CV",
     "home": {
-        "tag1": "Développeur Frontend",
-        "tag2": "Futur entrepreneur",
-        "title": "Bonjour, je suis Adhamjon 👋",
-        "description": "Je développe des interfaces web modernes et rapides. Je crée des solutions UI/UX élégantes avec React et JavaScript."
+        "imageAlt": "Image de fond du portfolio d’Adhamjon Sodiqov",
+        "portfolioLabel": "PORTFOLIO PERSONNEL",
+        "greeting": "BONJOUR, JE SUIS",
+        "role": "DÉVELOPPEUR FRONT-END · LINGUISTE · PASSIONNÉ PAR LE TOURISME",
+        "portfolioButton": "DÉCOUVRIR MES PROJETS",
+        "downloadCV": "TÉLÉCHARGER MON CV",
+        "location": "OUZBÉKISTAN · SAMARCANDE",
+        "scrollText": "FAITES DÉFILER POUR DÉCOUVRIR"
     },
     "about": {
-        "title": "À propos de moi ✨",
-        "card1": {
-            "title": "Développeur Frontend",
-            "desc": "Je crée des interfaces UI/UX modernes avec React, JavaScript, HTML et CSS."
-        },
-        "card2": {
-            "title": "Déterminé",
-            "desc": "Je m'efforce toujours de réaliser chaque projet avec la meilleure qualité."
-        },
-        "card3": {
-            "title": "Vision d'avenir",
-            "desc": "Créer des services numériques mondiaux en combinant l'informatique et le tourisme."
-        },
-        "story1": "Je suis Adhamjon Sodiqov, développeur frontend spécialisé dans la création d'interfaces web modernes.",
-        "story2": "Mon objectif est de créer des produits numériques professionnels offrant une expérience mémorable aux utilisateurs.",
-        "story3": "Je travaille sur des projets concrets avec React, JavaScript et le design UI/UX.",
-        "story4": "Grâce au projet « Adam Voyage », j'ai acquis de l'expérience en architecture produit et en systèmes de design.",
-        "story5": "Chaque projet représente une nouvelle opportunité de progresser.",
-        "story6": "Mon objectif principal est de créer une marque informatique reconnue dans le monde entier."
+        "label": "02 — À PROPOS DE MOI",
+        "title": "À propos de moi",
+        "intro": "Deux parcours professionnels, un seul objectif : créer de nouvelles opportunités grâce au savoir, à la créativité et à la communication.",
+        "portraitAlt": "Portrait d’Adhamjon Sodiqov",
+        "secondaryAlt": "Adhamjon — portfolio personnel",
+        "secondaryTitle": "Deux parcours. Un objectif.",
+        "secondaryDescription": "Le savoir et la détermination permettent d’élargir ses horizons.",
+        "visionTitle": "MA VISION",
+        "paragraph1": "Je suis Adhamjon Sodiqov. Je développe mes compétences dans deux domaines professionnels et je m'intéresse particulièrement aux technologies, aux langues étrangères et à la communication interculturelle. Le développement web constitue l'un de mes domaines d'activité. Grâce aux technologies modernes, je crée des projets numériques créatifs, fonctionnels et faciles à utiliser.",
+        "paragraph2": "Mon deuxième domaine d'intérêt professionnel est le tourisme. Je souhaite développer mes compétences dans le guidage touristique, la traduction et l'accueil des visiteurs. Vivre à Samarcande et connaître son riche patrimoine historique renforce mon envie de faire découvrir la culture, l'histoire et les traditions de l'Ouzbékistan aux visiteurs étrangers.",
+        "paragraph3": "La philologie et l'apprentissage des langues étrangères constituent un lien essentiel entre ces deux domaines. Pour moi, la technologie permet de créer de nouvelles opportunités, tandis que les langues rapprochent les personnes et les cultures. À l'avenir, je souhaite acquérir une expérience internationale, trouver ma place dans ces deux domaines et poursuivre mes ambitions avec détermination.",
+        "principlesTitle": "MES PRINCIPES",
+        "principlesCount": "03 PRINCIPES",
+        "principles": {
+            "development": {
+                "title": "Développement continu",
+                "description": "Je développe régulièrement mes connaissances et mon expérience dans mes deux domaines professionnels afin de saisir de nouvelles opportunités."
+            },
+            "communication": {
+                "title": "Communication et collaboration",
+                "description": "J'apprécie les échanges avec des personnes de cultures différentes, le partage d'idées et les nouvelles expériences."
+            },
+            "quality": {
+                "title": "Créativité et qualité",
+                "description": "Je privilégie les approches innovantes, le sens des responsabilités et la qualité des résultats, aussi bien dans la technologie que dans le tourisme."
+            }
+        }
     },
     "portfolio": {
-        "title": "Mes projets",
-        "subtitle": "Des expériences numériques créées pour le monde réel",
-        "viewProject": "Voir le projet",
+        "label": "03 — MES RÉALISATIONS",
+        "titleLine1": "Une sélection de",
+        "titleLine2": "mes projets",
+        "intro": "Découvrez mes projets numériques, développés à partir d’idées, de recherches et de code.",
+        "projectCount": "{{count}} PROJETS",
+        "footerLeft": "CHAQUE PROJET — UNE NOUVELLE EXPÉRIENCE.",
+        "footerRight": "LA SUITE ARRIVE...",
         "projects": {
-            "adamShop": "Plateforme e-commerce pour l'achat et la vente de produits.",
-            "adamVoyage": "Plateforme de réservation et d'exploration de voyages.",
-            "telegram": "Application de messagerie en temps réel avec une interface moderne.",
-            "velora": "Expérience e-commerce moderne dédiée à la mode et au style de vie.",
-            "adamAvto": "Plateforme de reservation et de vente de voiture.",
-            "loginForm": "Formulaire de connexion.",
-            "adamEstate": "Plateforme e-commerce pour la vente et la location de biens immobiliers.",
-            "weather": "Application de prévisions de temps avec une interface moderne."
+            "adamShop": {
+                "category": "COMMERCE EN LIGNE",
+                "description": "Une boutique en ligne moderne permettant de découvrir, choisir et acheter des produits."
+            },
+            "adamAvto": {
+                "category": "PLATEFORME AUTOMOBILE",
+                "description": "Une plateforme web qui présente des voitures de luxe dans un design moderne et élégant."
+            },
+            "velora": {
+                "category": "SITE WEB DE RESTAURANT",
+                "description": "Un site élégant présentant l’ambiance, le menu et les services d’un restaurant."
+            },
+            "adamEstate": {
+                "category": "IMMOBILIER",
+                "description": "Une plateforme web conçue pour présenter des biens immobiliers."
+            },
+            "weather": {
+                "category": "APPLICATION MÉTÉO",
+                "description": "Une application simple et pratique pour consulter les informations météorologiques."
+            }
+        }
+    },
+    "services": {
+        "eyebrow": "MES SERVICES",
+        "titleStart": "Comment puis-je",
+        "titleHighlight": "vous aider ?",
+        "description": "Des solutions modernes et des services de qualité dans les domaines du numérique et du tourisme.",
+        "groups": {
+            "it": {
+                "subtitle": "Solutions numériques",
+                "title": "Informatique et développement web"
+            },
+            "tourism": {
+                "subtitle": "Voyage et hospitalité",
+                "title": "Services touristiques et de voyage"
+            }
+        },
+        "items": {
+            "website": {
+                "title": "Création de sites web",
+                "description": "Création de sites web modernes, fonctionnels et faciles à utiliser pour les entreprises et les projets personnels."
+            },
+            "landing": {
+                "title": "Création de landing pages",
+                "description": "Création de sites professionnels d'une seule page pour présenter efficacement des produits ou des services."
+            },
+            "responsive": {
+                "title": "Design responsive",
+                "description": "Adaptation des sites web aux ordinateurs, tablettes et appareils mobiles."
+            },
+            "react": {
+                "title": "Développement React",
+                "description": "Développement de pages interactives et de composants réutilisables avec React.js."
+            },
+            "redesign": {
+                "title": "Refonte de sites web",
+                "description": "Amélioration de l'apparence, de la structure et de l'expérience utilisateur des sites existants."
+            },
+            "support": {
+                "title": "Maintenance de sites web",
+                "description": "Correction des erreurs, mise à jour des contenus et amélioration des fonctionnalités existantes."
+            },
+            "guiding": {
+                "title": "Guidage touristique",
+                "description": "Présentation aux visiteurs des monuments historiques, des lieux incontournables et de la culture locale."
+            },
+            "tourOperator": {
+                "title": "Organisation de circuits touristiques",
+                "description": "Organisation de programmes de voyage, d'itinéraires touristiques et de visites."
+            },
+            "translation": {
+                "title": "Services de traduction",
+                "description": "Facilitation de la communication orale et écrite entre la population locale et les visiteurs étrangers."
+            },
+            "planning": {
+                "title": "Planification de voyages",
+                "description": "Préparation de programmes de voyage personnalisés selon les intérêts et les disponibilités des visiteurs."
+            },
+            "accommodation": {
+                "title": "Aide au choix d'hébergement",
+                "description": "Aide à la recherche d'un hébergement adapté aux besoins et à la localisation souhaitée des voyageurs."
+            },
+            "transport": {
+                "title": "Organisation des transports",
+                "description": "Coordination des transports locaux et des déplacements pendant le séjour."
+            },
+            "consultation": {
+                "title": "Conseils touristiques",
+                "description": "Conseils sur les destinations touristiques, les itinéraires et les possibilités de voyage en Ouzbékistan."
+            },
+            "assistance": {
+                "title": "Accompagnement des visiteurs",
+                "description": "Assistance pratique et accompagnement des visiteurs étrangers tout au long de leur séjour."
+            }
         }
     },
     "skills": {
-        "title": "Mes competences ⚡"
-    },
-    "contact": {
-        "title": "📩 Contactez-moi",
-        "subtitle": "🚀 Vous avez un projet ? Créons-le ensemble.",
-        "role": "Développeur Frontend • Designer UI/UX",
-        "location": "Samarcande, Ouzbékistan",
-        "formTitle": "📬 Me contacter",
-        "formSubtitle": "✨ Envoyez-moi un message, je vous répondrai rapidement.",
-        "statusError": "⚠️ Veuillez remplir tous les champs.",
-        "statusSuccess": "✅ Votre message a été envoyé.",
-        "name": "👤 Votre nom",
-        "email": "📧 Email",
-        "phone": "📌 Numéro de téléphone",
-        "message": "💬 Message",
-        "namePlaceholder": "Entrez votre nom complet",
-        "emailPlaceholder": "Entrez votre adresse e-mail",
-        "messagePlaceholder": "Écrivez votre message...",
-        "send": "Envoyer",
-        "alertSuccess": "✅ Votre message a été envoyé avec succès !",
-        "alertError": "❌ Échec de l'envoi du message. Veuillez réessayer.",
-        "errors": {
-            "name": "Le nom est requis",
-            "email": "L'e-mail est requis",
-            "phone": "Le numéro de téléphone est requis",
-            "message": "Le message est requis"
+        "label": "04 — COMPÉTENCES, CONNAISSANCES ET CENTRES D’INTÉRÊT",
+        "titleLine1": "Six domaines.",
+        "titleLine2": "De nombreuses possibilités",
+        "description": "Mes connaissances professionnelles, les langues étrangères, mon intérêt pour le tourisme et mon mode de vie actif font partie intégrante de mon développement personnel.",
+        "development": "DÉVELOPPEMENT CONTINU",
+        "footer": "ÉVOLUER, C’EST UN MODE DE VIE.",
+        "count": "06 / 06",
+        "groups": {
+            "frontend": {
+                "title": "Développement Front-end",
+                "description": "Création de sites web modernes, adaptatifs et faciles à utiliser, avec des interfaces interactives.",
+                "tags": [
+                    "HTML5",
+                    "CSS3",
+                    "JavaScript",
+                    "React.js",
+                    "Design adaptatif"
+                ]
+            },
+            "design": {
+                "title": "Design et interfaces",
+                "description": "Création de designs numériques modernes axés sur l’esthétique, une navigation intuitive et l’expérience utilisateur.",
+                "tags": [
+                    "Figma",
+                    "UI / UX",
+                    "Animations CSS",
+                    "Framer Motion"
+                ]
+            },
+            "tools": {
+                "title": "Technologies et outils",
+                "description": "Technologies utilisées pour développer des projets web, travailler avec des données et gérer les processus de développement logiciel.",
+                "tags": [
+                    "Vite",
+                    "SCSS",
+                    "Bootstrap",
+                    "Tailwind CSS",
+                    "REST API",
+                    "Git",
+                    "GitHub"
+                ]
+            },
+            "tourism": {
+                "title": "Tourisme et guidage",
+                "description": "Intérêt pour la présentation du patrimoine historique, des sites remarquables et de la culture nationale de l’Ouzbékistan aux visiteurs étrangers.",
+                "tags": [
+                    "Tourisme",
+                    "Guidage touristique",
+                    "Patrimoine historique",
+                    "Planification de voyages"
+                ]
+            },
+            "languages": {
+                "title": "Langues et communication",
+                "description": "Créer des liens entre les personnes grâce aux langues étrangères, à la communication interculturelle et à la traduction.",
+                "tags": [
+                    "Ouzbek",
+                    "Français",
+                    "Anglais",
+                    "Russe",
+                    "Traduction"
+                ]
+            },
+            "sports": {
+                "title": "Sport et mode de vie actif",
+                "description": "Je considère la forme physique, la discipline et la détermination comme des éléments essentiels de ma vie. Le sport me permet de progresser physiquement et mentalement.",
+                "tags": [
+                    "Football",
+                    "Sport électronique",
+                    "Fitness",
+                    "Musculation"
+                ]
+            }
         }
     },
-    "intro": {
-        "type1": "Développeur Frontend",
-        "type2": "Spécialiste React",
-        "type3": "Passionné d'UI/UX",
-        "desc": "Je crée des interfaces web modernes, rapides et élégantes. Je développe des projets réels avec React."
+    "contact": {
+        "subtitle": "Contactez-moi",
+        "titleStart": "Restons",
+        "titleHighlight": "en contact",
+        "description": "N’hésitez pas à me contacter pour une collaboration, le lancement d’un nouveau projet ou simplement pour échanger des idées.",
+        "avatarAlt": "Photo de profil d’Adhamjon Sodiqov",
+        "availability": "Ouvert à de nouvelles opportunités",
+        "profession": "Développeur web et passionné de tourisme",
+        "location": "Samarcande, Ouzbékistan",
+        "remote": "Disponible pour une collaboration à distance",
+        "bottomText": "Toute grande opportunité commence par une simple conversation.",
+        "button": "Me contacter"
+    },
+    "footer": {
+        "thankYou": "MERCI DE VOTRE VISITE",
+        "description": "Gardez le cap sur vos objectifs, continuez à explorer et créez de nouvelles opportunités chaque jour.",
+        "remember": "À RETENIR",
+        "quoteStart": "Un grand design ne se voit pas seulement —",
+        "quoteHighlight": " il se ressent.",
+        "connect": "RESTONS EN CONTACT",
+        "socialDescription": "Retrouvez-moi sur les réseaux sociaux.",
+        "rights": "Tous droits réservés.",
+        "backToTop": "RETOUR EN HAUT",
+        "finalText": "CRÉÉ AVEC UN OBJECTIF."
     }
 }

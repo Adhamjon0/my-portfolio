@@ -2,33 +2,33 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Sparkles } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import "./About.css";
 import portraitImage from "../pages/photos/its me.jpg";
 import heroImage from "../pages/photos/adam-bmw.jpg";
 
-const principles = [
-    {
-        number: "01",
-        title: "Doimiy rivojlanish",
-        description:
-            "Har kuni yangi bilimlarni o‘rganish va o‘z ustimda ishlashga intilaman.",
-    },
-    {
-        number: "02",
-        title: "Ijodiy yondashuv",
-        description:
-            "Har bir loyihaga o‘ziga xos g‘oya va kreativ yechim bilan yondashaman.",
-    },
-    {
-        number: "03",
-        title: "Aniqlik va sifat",
-        description:
-            "Men uchun chiroyli dizayn bilan birga sifatli va qulay ishlash ham muhim.",
-    },
-];
-
 export default function About() {
+    const { t } = useTranslation();
+
+    const principles = [
+        {
+            number: "01",
+            title: t("about.principles.development.title"),
+            description: t("about.principles.development.description"),
+        },
+        {
+            number: "02",
+            title: t("about.principles.communication.title"),
+            description: t("about.principles.communication.description"),
+        },
+        {
+            number: "03",
+            title: t("about.principles.quality.title"),
+            description: t("about.principles.quality.description"),
+        },
+    ];
+
     return (
         <section className="about" id="about">
             <div className="about-container">
@@ -42,16 +42,15 @@ export default function About() {
                     viewport={{ once: true }}
                 >
                     <span className="about-label">
-                        02 — MEN HAQIMDA
+                        {t("about.label")}
                     </span>
 
                     <h2 className="about-title">
-                        Men haqimda<span>.</span>
+                        {t("about.title")}<span>.</span>
                     </h2>
 
                     <p className="about-intro">
-                        G‘oyalarni zamonaviy raqamli tajribaga aylantirishni
-                        yoqtiradigan yosh dasturchiman.
+                        {t("about.intro")}
                     </p>
                 </motion.div>
 
@@ -67,7 +66,7 @@ export default function About() {
                     >
                         <img
                             src={portraitImage}
-                            alt="Adhamjon Sodiqov portreti"
+                            alt={t("about.portraitAlt")}
                         />
 
                         <div className="about-photo-number">01 / 02</div>
@@ -86,15 +85,15 @@ export default function About() {
                     >
                         <img
                             src={heroImage}
-                            alt="Adhamjon — shaxsiy portfolio"
+                            alt={t("about.secondaryAlt")}
                         />
 
                         <div className="about-secondary-overlay" />
 
                         <div className="about-secondary-content">
                             <span>02 / 02</span>
-                            <h3>Orzular katta.</h3>
-                            <p>Harakat esa bugundan boshlanadi.</p>
+                            <h3>{t("about.secondaryTitle")}</h3>
+                            <p>{t("about.secondaryDescription")}</p>
                         </div>
                     </motion.div>
 
@@ -110,29 +109,19 @@ export default function About() {
                 >
                     <div className="about-description-heading">
                         <Sparkles size={19} strokeWidth={1.5} />
-                        <span>MENING QARASHLARIM</span>
+                        <span>{t("about.visionTitle")}</span>
                     </div>
 
-                    <p>
-                        Men Adhamjon Sodiqov — zamonaviy veb-texnologiyalar,
-                        dasturlash va yangi g‘oyalar bilan ishlashga qiziqaman.
-                        Asosiy yo‘nalishim — Frontend dasturlash. Men nafaqat
-                        ishlaydigan, balki foydalanuvchiga qulay va estetik
-                        ko‘rinishga ega loyihalar yaratishga intilaman.
-                    </p>
-
-                    <p>
-                        Maqsadim — bilim va tajribamni doimiy oshirib,
-                        xalqaro darajadagi loyihalarda ishtirok etish hamda
-                        kelajakda o‘z IT kompaniyamni tashkil etish.
-                    </p>
+                    <p>{t("about.paragraph1")}</p>
+                    <p>{t("about.paragraph2")}</p>
+                    <p>{t("about.paragraph3")}</p>
                 </motion.div>
 
                 {/* PRINCIPLES */}
                 <div className="about-principles">
                     <div className="about-principles-heading">
-                        <span>MEN UCHUN MUHIM</span>
-                        <span>03 TA TAMOYIL</span>
+                        <span>{t("about.principlesTitle")}</span>
+                        <span>{t("about.principlesCount")}</span>
                     </div>
 
                     <div className="about-cards">

@@ -2,86 +2,261 @@
     "header": {
         "home": "Home",
         "about": "About",
+        "services": "Services",
         "portfolio": "Portfolio",
         "skills": "Skills",
-        "contact": "Contact"
+        "contact": "Contact",
+        "selectLanguage": "Select language",
+        "openMenu": "Open menu",
+        "closeMenu": "Close menu",
+        "navigation": "NAVIGATION",
+        "sections": "Sections",
+        "sectionCount": "06 SECTIONS",
+        "interfaceLanguage": "INTERFACE LANGUAGE"
     },
-    "home.downloadCV": "Download My CV",
     "home": {
-        "tag1": "Frontend Developer",
-        "tag2": "Future Entrepreneur",
-        "title": "Hello, I'm Adhamjon 👋",
-        "description": "I build modern and high-performance web interfaces. I specialize in creating beautiful UI/UX solutions using React and JavaScript."
+        "imageAlt": "Background image for Adhamjon Sodiqov's portfolio",
+        "portfolioLabel": "PERSONAL PORTFOLIO",
+        "greeting": "HELLO, I'M",
+        "role": "FRONTEND DEVELOPER · LINGUIST · TOURISM ENTHUSIAST",
+        "portfolioButton": "EXPLORE MY WORK",
+        "downloadCV": "DOWNLOAD CV",
+        "location": "UZBEKISTAN · SAMARKAND",
+        "scrollText": "SCROLL DOWN TO EXPLORE"
     },
     "about": {
-        "title": "About Me ✨",
-        "card1": {
-            "title": "Frontend Developer",
-            "desc": "I build modern UI/UX interfaces using React, JavaScript, HTML, and CSS."
-        },
-        "card2": {
-            "title": "Goal-Oriented",
-            "desc": "I always strive to deliver every project with the highest quality."
-        },
-        "card3": {
-            "title": "Future Vision",
-            "desc": "Building global digital services by combining IT and tourism."
-        },
-        "story1": "I'm Adhamjon Sodiqov, a frontend developer passionate about creating modern web interfaces.",
-        "story2": "My goal is to build professional digital products that create a memorable user experience.",
-        "story3": "I work on real-world projects using React, JavaScript, and UI/UX design.",
-        "story4": "Through the \"Adam Voyage\" project, I gained experience in product architecture and design systems.",
-        "story5": "Every project is a new opportunity for me to grow and improve.",
-        "story6": "My ultimate goal is to build a globally recognized IT brand."
+        "label": "02 — ABOUT ME",
+        "title": "About Me",
+        "intro": "Two professional paths, one purpose — creating new opportunities through knowledge, creativity and communication.",
+        "portraitAlt": "Portrait of Adhamjon Sodiqov",
+        "secondaryAlt": "Adhamjon — personal portfolio",
+        "secondaryTitle": "Two Paths. One Purpose.",
+        "secondaryDescription": "Knowledge and ambition have the power to expand horizons.",
+        "visionTitle": "MY PERSPECTIVE",
+        "paragraph1": "I'm Adhamjon Sodiqov, a person developing along two professional paths, with a strong interest in technology, foreign languages and intercultural communication. One area of my work is web development. Using modern technologies, I create creative, functional and user-friendly digital projects.",
+        "paragraph2": "My second professional interest is tourism. I aim to develop my skills in tour guiding, translation and visitor services. Living in Samarkand and being familiar with its rich historical heritage inspires me to introduce Uzbekistan's culture, history and traditions to international visitors.",
+        "paragraph3": "Philology and the study of foreign languages form an important bridge between these two fields. To me, technology creates new opportunities, while languages build connections between people and cultures. In the future, I hope to gain international experience, establish myself in both fields and continue working towards my ambitions.",
+        "principlesTitle": "WHAT MATTERS TO ME",
+        "principlesCount": "03 PRINCIPLES",
+        "principles": {
+            "development": {
+                "title": "Continuous Growth",
+                "description": "I continuously develop my knowledge and experience in both professional fields while pursuing new opportunities."
+            },
+            "communication": {
+                "title": "Communication & Collaboration",
+                "description": "I value connecting with people from different cultures, exchanging ideas and gaining new experiences."
+            },
+            "quality": {
+                "title": "Creativity & Quality",
+                "description": "I believe in fresh approaches, responsibility and delivering quality results in both technology and tourism."
+            }
+        }
     },
     "portfolio": {
-        "title": "My Projects",
-        "subtitle": "Digital experiences built for the real world",
-        "viewProject": "View Project",
+        "label": "03 — MY WORK",
+        "titleLine1": "Selected",
+        "titleLine2": "Projects",
+        "intro": "Explore my digital projects, shaped by ideas, experimentation and code.",
+        "projectCount": "{{count}} PROJECTS",
+        "footerLeft": "EVERY PROJECT — A NEW EXPERIENCE.",
+        "footerRight": "MORE TO COME...",
         "projects": {
-            "adamShop": "E-commerce platform for buying and selling products.",
-            "adamVoyage": "Travel booking and exploration platform.",
-            "telegram": "Real-time messaging application with a modern user interface.",
-            "velora": "Modern fashion and lifestyle e-commerce experience.",
-            "adamAvto": "Car booking and sale platform.",
-            "loginForm": "Login form.",
-            "adamEstate": "E-commerce platform for selling and renting real estate.",
-            "weather": "Weather forecast application with a modern user interface."
+            "adamShop": {
+                "category": "E-COMMERCE",
+                "description": "A modern online store designed to let users browse, explore and purchase products."
+            },
+            "adamAvto": {
+                "category": "AUTOMOTIVE PLATFORM",
+                "description": "A web platform showcasing luxury cars through a modern and refined design."
+            },
+            "velora": {
+                "category": "RESTAURANT WEBSITE",
+                "description": "An elegant website presenting a restaurant's atmosphere, menu and services."
+            },
+            "adamEstate": {
+                "category": "REAL ESTATE",
+                "description": "A web platform developed to showcase real estate properties."
+            },
+            "weather": {
+                "category": "WEATHER APP",
+                "description": "A simple and user-friendly application for checking weather information."
+            }
+        }
+    },
+    "services": {
+        "eyebrow": "MY SERVICES",
+        "titleStart": "What can I",
+        "titleHighlight": "do for you?",
+        "description": "Modern solutions and quality services in digital technology and tourism.",
+        "groups": {
+            "it": {
+                "subtitle": "Digital Solutions",
+                "title": "IT & Web Development"
+            },
+            "tourism": {
+                "subtitle": "Travel & Hospitality",
+                "title": "Tourism & Travel Services"
+            }
+        },
+        "items": {
+            "website": {
+                "title": "Website Development",
+                "description": "Creating modern, functional and user-friendly websites for businesses and personal projects."
+            },
+            "landing": {
+                "title": "Landing Page Development",
+                "description": "Building professional single-page websites that effectively present products and services."
+            },
+            "responsive": {
+                "title": "Responsive Design",
+                "description": "Adapting websites for desktops, tablets and mobile devices."
+            },
+            "react": {
+                "title": "React Development",
+                "description": "Developing interactive pages and reusable components with React.js."
+            },
+            "redesign": {
+                "title": "Website Redesign",
+                "description": "Improving the appearance, structure and user experience of existing websites."
+            },
+            "support": {
+                "title": "Website Maintenance",
+                "description": "Fixing website issues, updating content and improving existing features."
+            },
+            "guiding": {
+                "title": "Tour Guiding",
+                "description": "Introducing visitors to historical landmarks, attractions and local culture."
+            },
+            "tourOperator": {
+                "title": "Tour Planning & Organization",
+                "description": "Organizing travel programs, tourist routes and visitor itineraries."
+            },
+            "translation": {
+                "title": "Translation Services",
+                "description": "Supporting oral and written communication between local people and international visitors."
+            },
+            "planning": {
+                "title": "Travel Itinerary Planning",
+                "description": "Preparing personalized travel itineraries based on visitors' interests and schedules."
+            },
+            "accommodation": {
+                "title": "Accommodation Assistance",
+                "description": "Helping visitors find suitable accommodation based on their needs and preferred location."
+            },
+            "transport": {
+                "title": "Transport Coordination",
+                "description": "Coordinating local transportation and travel arrangements during visits."
+            },
+            "consultation": {
+                "title": "Travel Consultation",
+                "description": "Providing information and advice about Uzbekistan's destinations, routes and travel opportunities."
+            },
+            "assistance": {
+                "title": "Guest Assistance",
+                "description": "Providing practical support and assistance to international visitors throughout their stay."
+            }
         }
     },
     "skills": {
-        "title": "My Skills ⚡"
-    },
-    "contact": {
-        "title": "📩 Contact Me",
-        "subtitle": "🚀 Have a project? Let's build it together.",
-        "role": "Frontend Developer • UI/UX Designer",
-        "location": "Samarkand, Uzbekistan",
-        "formTitle": "📬 Get In Touch",
-        "formSubtitle": "✨ Send me a message — I'll reply as soon as possible.",
-        "statusError": "⚠️ Please fill in all fields.",
-        "statusSuccess": "✅ Your message has been sent.",
-        "name": "👤 Your Name",
-        "email": "📧 Email",
-        "phone": "📌 Phone Number",
-        "message": "💬 Message",
-        "namePlaceholder": "Enter your full name",
-        "emailPlaceholder": "Enter your email address",
-        "messagePlaceholder": "Write your message...",
-        "send": "Send",
-        "alertSuccess": "✅ Your message was sent successfully!",
-        "alertError": "❌ Failed to send the message. Please try again.",
-        "errors": {
-            "name": "Name is required",
-            "email": "Email is required",
-            "phone": "Phone number is required",
-            "message": "Message is required"
+        "label": "04 — SKILLS, KNOWLEDGE & INTERESTS",
+        "titleLine1": "Six fields.",
+        "titleLine2": "Endless possibilities",
+        "description": "My professional knowledge, foreign languages, interest in tourism and active lifestyle are essential parts of my personal growth.",
+        "development": "CONTINUOUS GROWTH",
+        "footer": "GROWTH IS A WAY OF LIFE.",
+        "count": "06 / 06",
+        "groups": {
+            "frontend": {
+                "title": "Frontend Development",
+                "description": "Creating modern, responsive and user-friendly websites with interactive interfaces.",
+                "tags": [
+                    "HTML5",
+                    "CSS3",
+                    "JavaScript",
+                    "React.js",
+                    "Responsive Design"
+                ]
+            },
+            "design": {
+                "title": "Design & Interfaces",
+                "description": "Creating modern digital designs focused on visual appeal, intuitive navigation and user experience.",
+                "tags": [
+                    "Figma",
+                    "UI / UX",
+                    "CSS Animations",
+                    "Framer Motion"
+                ]
+            },
+            "tools": {
+                "title": "Technologies & Tools",
+                "description": "Technologies used to develop web projects, work with data and manage software development processes.",
+                "tags": [
+                    "Vite",
+                    "SCSS",
+                    "Bootstrap",
+                    "Tailwind CSS",
+                    "REST API",
+                    "Git",
+                    "GitHub"
+                ]
+            },
+            "tourism": {
+                "title": "Tourism & Guiding",
+                "description": "An interest in introducing international visitors to Uzbekistan’s historical heritage, landmarks and national culture.",
+                "tags": [
+                    "Tourism",
+                    "Tour Guiding",
+                    "Historical Heritage",
+                    "Travel Planning"
+                ]
+            },
+            "languages": {
+                "title": "Languages & Communication",
+                "description": "Building bridges between people through foreign languages, intercultural communication and translation.",
+                "tags": [
+                    "Uzbek",
+                    "French",
+                    "English",
+                    "Russian",
+                    "Translation"
+                ]
+            },
+            "sports": {
+                "title": "Sports & Active Lifestyle",
+                "description": "I consider physical fitness, discipline and determination essential parts of my life. I strive to grow both physically and mentally through sports.",
+                "tags": [
+                    "Football",
+                    "Esports",
+                    "Fitness",
+                    "Strength Training"
+                ]
+            }
         }
     },
-    "intro": {
-        "type1": "Frontend Developer",
-        "type2": "React Specialist",
-        "type3": "UI/UX Enthusiast",
-        "desc": "I create modern, fast, and beautiful web interfaces. I build real-world projects using React."
+    "contact": {
+        "subtitle": "Get in touch",
+        "titleStart": "Let's",
+        "titleHighlight": "connect",
+        "description": "Feel free to reach out for collaboration, starting a new project or simply exchanging ideas.",
+        "avatarAlt": "Profile photo of Adhamjon Sodiqov",
+        "availability": "Open to new opportunities",
+        "profession": "Web Developer & Tourism Enthusiast",
+        "location": "Samarkand, Uzbekistan",
+        "remote": "Available for remote collaboration",
+        "bottomText": "Every great opportunity starts with a simple conversation.",
+        "button": "Get in touch"
+    },
+    "footer": {
+        "thankYou": "THANK YOU FOR VISITING",
+        "description": "Stay focused on your goals, never stop exploring and create new opportunities every day.",
+        "remember": "REMEMBER",
+        "quoteStart": "Great design is not just seen —",
+        "quoteHighlight": " it is felt.",
+        "connect": "LET'S CONNECT",
+        "socialDescription": "Stay connected with me on social media.",
+        "rights": "All rights reserved.",
+        "backToTop": "BACK TO TOP",
+        "finalText": "BUILT WITH PURPOSE."
     }
 }

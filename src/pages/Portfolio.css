@@ -1,5 +1,6 @@
 /* ========================================
-   PORTFOLIO — PREMIUM EDITORIAL
+   PORTFOLIO — PREMIUM CREATIVE STUDIO
+   BLACK × WHITE × SILVER
 ======================================== */
 
 .portfolio {
@@ -7,15 +8,40 @@
     isolation: isolate;
     overflow: hidden;
     width: 100%;
-    padding: 125px 25px 100px;
+    padding: 145px 30px 115px;
     background: #080808;
     color: #fff;
+}
+
+.portfolio::before {
+    content: "";
+    position: absolute;
+    top: -230px;
+    left: -230px;
+    width: 550px;
+    height: 550px;
+    border: 1px solid rgba(255, 255, 255, 0.035);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.portfolio::after {
+    content: "";
+    position: absolute;
+    top: -150px;
+    left: -150px;
+    width: 390px;
+    height: 390px;
+    border: 1px solid rgba(255, 255, 255, 0.035);
+    border-radius: 50%;
+    pointer-events: none;
 }
 
 .portfolio-container {
     position: relative;
     z-index: 1;
-    max-width: 1250px;
+    width: 100%;
+    max-width: 1320px;
     margin: 0 auto;
 }
 
@@ -24,28 +50,40 @@
 ======================================== */
 
 .portfolio-header {
-    margin-bottom: 65px;
+    position: relative;
+    margin-bottom: 85px;
 }
 
 .portfolio-label {
-    display: block;
-    margin-bottom: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 30px;
     color: #888;
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 3px;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+}
+
+.portfolio-label::before {
+    content: "";
+    width: 32px;
+    height: 1px;
+    background: #777;
 }
 
 .portfolio-title {
     margin: 0;
-    color: #fff;
-    font-size: clamp(55px, 8vw, 100px);
+    color: #f5f5f5;
+    font-size: clamp(65px, 10vw, 130px);
     font-weight: 800;
-    line-height: 0.98;
-    letter-spacing: -5px;
+    line-height: 0.88;
+    letter-spacing: -8px;
 }
 
 .portfolio-title span {
+    display: inline-block;
     color: #777;
 }
 
@@ -53,24 +91,27 @@
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 25px;
-    margin-top: 28px;
+    gap: 30px;
+    margin-top: 38px;
 }
 
 .portfolio-header-bottom p {
-    max-width: 430px;
+    max-width: 480px;
     margin: 0;
+    padding-left: 20px;
+    border-left: 1px solid rgba(255, 255, 255, 0.25);
     color: #999;
     font-size: 14px;
-    line-height: 1.9;
+    line-height: 2;
 }
 
 .portfolio-total {
     flex-shrink: 0;
-    color: #777;
+    padding-bottom: 5px;
+    color: #888;
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 2px;
+    letter-spacing: 2.5px;
 }
 
 /* ========================================
@@ -80,8 +121,8 @@
 .portfolio-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 28px;
-    row-gap: 55px;
+    column-gap: 32px;
+    row-gap: 75px;
 }
 
 /* ========================================
@@ -101,7 +142,8 @@
     overflow: hidden;
     width: 100%;
     aspect-ratio: 16 / 10;
-    background: #151515;
+    background: #141414;
+    border: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .project-image {
@@ -111,13 +153,13 @@
     object-fit: cover;
     filter: grayscale(100%);
     transition:
-        transform 0.8s ease,
-        filter 0.6s ease;
+        transform 1s cubic-bezier(0.2, 0.7, 0.2, 1),
+        filter 0.8s ease;
 }
 
 .portfolio-card:hover .project-image {
     transform: scale(1.045);
-    filter: grayscale(0%);
+    filter: grayscale(15%);
 }
 
 /* ========================================
@@ -137,8 +179,29 @@
         radial-gradient(circle at 50% 45%,
             #303030 0%,
             #181818 48%,
-            #0d0d0d 100%);
-    transition: transform 0.8s ease;
+            #090909 100%);
+    transition: transform 0.9s ease;
+}
+
+.project-placeholder::before {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    pointer-events: none;
+}
+
+.project-placeholder::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 35px rgba(255, 255, 255, 0.015),
+        0 0 0 70px rgba(255, 255, 255, 0.012);
+    pointer-events: none;
 }
 
 .portfolio-card:hover .project-placeholder {
@@ -147,63 +210,65 @@
 
 .preview-number {
     position: absolute;
-    top: 25px;
-    left: 27px;
-    color: #777;
-    font-size: 11px;
-    letter-spacing: 2px;
+    top: 32px;
+    left: 35px;
+    z-index: 2;
+    color: #888;
+    font-size: 10px;
+    letter-spacing: 3px;
 }
 
 .preview-name {
     position: relative;
     z-index: 1;
     color: #eee;
-    font-size: clamp(25px, 4vw, 48px);
+    font-size: clamp(25px, 4vw, 52px);
     font-weight: 800;
-    letter-spacing: -2px;
+    letter-spacing: -2.5px;
     text-align: center;
 }
 
 .preview-category {
     position: relative;
     z-index: 1;
-    margin-top: 13px;
-    color: #888;
+    margin-top: 15px;
+    color: #999;
     font-size: 9px;
     font-weight: 700;
-    letter-spacing: 3px;
+    letter-spacing: 3.5px;
     text-align: center;
 }
 
 .preview-decoration {
     position: absolute;
-    right: 20px;
-    bottom: -75px;
+    right: 15px;
+    bottom: -85px;
     color: rgba(255, 255, 255, 0.045);
-    font-size: 230px;
+    font-size: 250px;
     line-height: 1;
+    pointer-events: none;
 }
 
-/* Different preview atmospheres */
+/* Preview atmospheres */
 
 .preview-shop {
     background:
-        linear-gradient(135deg, #252525, #0b0b0b 75%);
+        linear-gradient(135deg, #292929, #0b0b0b 75%);
 }
 
 .preview-cars {
     background:
-        linear-gradient(145deg, #303030, #101010 70%);
+        linear-gradient(145deg, #343434, #101010 70%);
 }
 
 .preview-login {
     background:
-        linear-gradient(135deg, #202020, #080808);
+        linear-gradient(135deg, #252525, #080808);
 }
 
 .preview-estate {
     background:
-        linear-gradient(145deg, #292929, #101010);
+        linear-gradient(145deg, #303030, #101010);
 }
 
 .preview-weather {
@@ -218,46 +283,49 @@
 .portfolio-image-overlay {
     position: absolute;
     inset: 0;
+    z-index: 1;
     background: linear-gradient(to top,
-            rgba(0, 0, 0, 0.35),
-            transparent 55%);
+            rgba(0, 0, 0, 0.45),
+            transparent 60%);
     pointer-events: none;
 }
 
 .project-number {
     position: absolute;
-    top: 20px;
-    left: 22px;
+    top: 25px;
+    left: 28px;
     z-index: 2;
-    color: #fff;
+    color: rgba(255, 255, 255, 0.85);
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
 }
 
 .project-open {
     position: absolute;
-    right: 20px;
-    bottom: 20px;
+    right: 25px;
+    bottom: 25px;
     z-index: 2;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 43px;
-    height: 43px;
+    width: 48px;
+    height: 48px;
     border: 1px solid rgba(255, 255, 255, 0.55);
     border-radius: 50%;
-    background: rgba(0, 0, 0, 0.25);
+    background: rgba(0, 0, 0, 0.3);
     color: #fff;
-    font-size: 20px;
-    backdrop-filter: blur(8px);
+    font-size: 21px;
+    backdrop-filter: blur(10px);
     transition:
-        background 0.3s ease,
-        color 0.3s ease,
-        transform 0.3s ease;
+        background 0.35s ease,
+        color 0.35s ease,
+        transform 0.35s ease,
+        border-color 0.35s ease;
 }
 
 .portfolio-card:hover .project-open {
+    border-color: #fff;
     background: #fff;
     color: #080808;
     transform: rotate(45deg);
@@ -268,53 +336,59 @@
 ======================================== */
 
 .portfolio-card-content {
-    padding: 23px 2px 0;
+    padding: 25px 2px 0;
 }
 
 .portfolio-card-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 15px;
+    gap: 18px;
 }
 
 .project-category {
     display: block;
-    margin-bottom: 9px;
-    color: #777;
+    margin-bottom: 11px;
+    color: #888;
     font-size: 9px;
     font-weight: 700;
-    letter-spacing: 2px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
 }
 
 .portfolio-card-heading h3 {
     margin: 0;
-    color: #fff;
-    font-size: clamp(19px, 2.2vw, 25px);
+    color: #f3f3f3;
+    font-size: clamp(20px, 2.3vw, 27px);
     font-weight: 800;
-    letter-spacing: -0.8px;
+    letter-spacing: -1px;
+    transition: color 0.3s ease;
+}
+
+.portfolio-card:hover .portfolio-card-heading h3 {
+    color: #c9c9c9;
 }
 
 .portfolio-card-arrow {
     flex-shrink: 0;
     color: #888;
-    font-size: 22px;
+    font-size: 23px;
     transition:
-        transform 0.3s ease,
-        color 0.3s ease;
+        transform 0.35s ease,
+        color 0.35s ease;
 }
 
 .portfolio-card:hover .portfolio-card-arrow {
     color: #fff;
-    transform: translate(4px, -4px);
+    transform: translate(5px, -5px);
 }
 
 .project-description {
-    max-width: 500px;
-    margin: 13px 0 18px;
+    max-width: 510px;
+    margin: 15px 0 20px;
     color: #929292;
     font-size: 12px;
-    line-height: 1.9;
+    line-height: 2;
 }
 
 /* ========================================
@@ -328,7 +402,7 @@
 }
 
 .project-technologies span {
-    padding: 7px 11px;
+    padding: 8px 12px;
     border: 1px solid rgba(255, 255, 255, 0.13);
     color: #aaa;
     font-size: 9px;
@@ -336,12 +410,27 @@
     letter-spacing: 0.5px;
     transition:
         border-color 0.3s ease,
-        color 0.3s ease;
+        color 0.3s ease,
+        background 0.3s ease;
 }
 
 .portfolio-card:hover .project-technologies span {
     border-color: rgba(255, 255, 255, 0.3);
-    color: #fff;
+    color: #eee;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+======================================== */
+
+.portfolio-card:focus-visible .portfolio-image {
+    outline: 1px solid #fff;
+    outline-offset: 5px;
+}
+
+.portfolio-card:focus-visible .portfolio-card-heading h3 {
+    color: #ccc;
 }
 
 /* ========================================
@@ -351,17 +440,33 @@
 .portfolio-footer {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     gap: 20px;
-    margin-top: 85px;
-    padding-top: 22px;
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    margin-top: 110px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .portfolio-footer span {
     color: #777;
     font-size: 9px;
     font-weight: 700;
-    letter-spacing: 2px;
+    letter-spacing: 2.5px;
+}
+
+/* ========================================
+   LARGE TABLET
+======================================== */
+
+@media (max-width: 1100px) {
+    .portfolio {
+        padding: 120px 25px 100px;
+    }
+
+    .portfolio-grid {
+        column-gap: 25px;
+        row-gap: 60px;
+    }
 }
 
 /* ========================================
@@ -373,13 +478,31 @@
         padding: 100px 22px;
     }
 
-    .portfolio-grid {
-        column-gap: 20px;
-        row-gap: 45px;
+    .portfolio-header {
+        margin-bottom: 65px;
     }
 
     .portfolio-title {
-        letter-spacing: -3px;
+        font-size: clamp(65px, 11vw, 95px);
+        letter-spacing: -5px;
+    }
+
+    .portfolio-grid {
+        column-gap: 20px;
+        row-gap: 50px;
+    }
+
+    .portfolio-card-content {
+        padding-top: 20px;
+    }
+
+    .portfolio-card-heading h3 {
+        font-size: 20px;
+    }
+
+    .project-open {
+        width: 42px;
+        height: 42px;
     }
 }
 
@@ -389,52 +512,79 @@
 
 @media (max-width: 600px) {
     .portfolio {
-        padding: 85px 18px;
+        padding: 85px 20px 85px;
     }
 
     .portfolio-header {
-        margin-bottom: 42px;
+        margin-bottom: 45px;
+    }
+
+    .portfolio-label {
+        margin-bottom: 24px;
+        font-size: 9px;
+        letter-spacing: 2.5px;
     }
 
     .portfolio-title {
-        font-size: clamp(48px, 12vw, 68px);
-        letter-spacing: -3px;
+        font-size: clamp(52px, 13vw, 76px);
+        letter-spacing: -4px;
+        line-height: 0.95;
     }
 
     .portfolio-header-bottom {
         align-items: flex-start;
         flex-direction: column;
-        gap: 18px;
+        gap: 20px;
+        margin-top: 28px;
     }
 
     .portfolio-header-bottom p {
         font-size: 13px;
     }
 
+    .portfolio-total {
+        font-size: 9px;
+    }
+
     .portfolio-grid {
         grid-template-columns: 1fr;
-        row-gap: 42px;
+        row-gap: 48px;
     }
 
     .portfolio-image {
         aspect-ratio: 16 / 10;
     }
 
+    .project-number {
+        top: 20px;
+        left: 22px;
+    }
+
+    .project-open {
+        right: 20px;
+        bottom: 20px;
+        width: 42px;
+        height: 42px;
+    }
+
     .portfolio-card-content {
-        padding-top: 19px;
+        padding-top: 20px;
     }
 
     .portfolio-card-heading h3 {
-        font-size: 21px;
+        font-size: 22px;
     }
 
     .project-description {
+        margin: 13px 0 17px;
         font-size: 12px;
     }
 
     .portfolio-footer {
+        align-items: flex-start;
         flex-direction: column;
-        margin-top: 60px;
+        margin-top: 65px;
+        gap: 14px;
     }
 }
 
@@ -444,16 +594,22 @@
 
 @media (max-width: 380px) {
     .portfolio {
-        padding: 70px 15px;
+        padding: 70px 16px 75px;
     }
 
     .portfolio-title {
-        font-size: 45px;
+        font-size: 49px;
+        letter-spacing: -3px;
+    }
+
+    .portfolio-grid {
+        row-gap: 40px;
     }
 
     .project-open {
         width: 37px;
         height: 37px;
+        font-size: 18px;
     }
 
     .preview-name {
@@ -462,6 +618,12 @@
 
     .preview-category {
         font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .preview-number {
+        top: 25px;
+        left: 25px;
     }
 }
 

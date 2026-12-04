@@ -2,6 +2,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { FiArrowUpRight } from "react-icons/fi";
+import { useTranslation } from "react-i18next";
 
 import "./Portfolio.css";
 import velora from "../pages/photos/velor.png";
@@ -10,73 +11,52 @@ const projects = [
     {
         number: "01",
         name: "ADAM SHOP",
-        category: "ELEKTRON TIJORAT",
-        description:
-            "Mahsulotlarni ko‘rish, tanlash va xarid qilish uchun yaratilgan zamonaviy onlayn do‘kon.",
-        technologies: ["React", "JavaScript", "CSS"],
         link: "https://adam-shop-omega.vercel.app/",
+        technologies: ["React", "JavaScript", "CSS"],
         type: "shop",
+        translationKey: "adamShop",
     },
     {
         number: "02",
         name: "ADAM AVTO",
-        category: "AVTOMOBIL PLATFORMASI",
-        description:
-            "Hashamatli avtomobillarni zamonaviy uslubda namoyish etuvchi veb-platforma.",
-        technologies: ["React", "JavaScript", "CSS"],
         link: "https://adam-luxury-cars.vercel.app/",
+        technologies: ["React", "JavaScript", "CSS"],
         type: "cars",
+        translationKey: "adamAvto",
     },
     {
         number: "03",
         name: "VELORA",
-        category: "RESTORAN VEB-SAYTI",
-        description:
-            "Restoran atmosferasi, menyu va xizmatlarini taqdim etuvchi nafis veb-sayt.",
-        technologies: ["React", "CSS", "Framer Motion"],
         link: "https://velora-plum-one.vercel.app/#gallery",
-        image: velora,
+        technologies: ["React", "CSS", "Framer Motion"],
         type: "velora",
-    },
-    {
-        number: "04",
-        name: "LOGIN SYSTEM",
-        category: "AVTORIZATSIYA",
-        description:
-            "Foydalanuvchilar tizimga kirishi va ro‘yxatdan o‘tishi uchun yaratilgan interfeys.",
-        technologies: ["React", "JavaScript", "CSS"],
-        link: "https://login-system-five-drab.vercel.app/login",
-        type: "login",
+        translationKey: "velora",
     },
     {
         number: "05",
         name: "ADAM ESTATE",
-        category: "KO‘CHMAS MULK",
-        description:
-            "Ko‘chmas mulk obyektlarini namoyish etish uchun ishlab chiqilgan veb-platforma.",
-        technologies: ["React", "JavaScript", "CSS"],
         link: "https://adam-estate-khaki.vercel.app/",
+        technologies: ["React", "JavaScript", "CSS"],
         type: "estate",
+        translationKey: "adamEstate",
     },
     {
         number: "06",
         name: "WEATHER APP",
-        category: "OB-HAVO ILOVASI",
-        description:
-            "Ob-havo ma’lumotlarini ko‘rish uchun yaratilgan sodda va qulay ilova.",
-        technologies: ["JavaScript", "API", "CSS"],
         link: "https://adam-weather-sand.vercel.app/",
+        technologies: ["JavaScript", "API", "CSS"],
         type: "weather",
+        translationKey: "weather",
     },
 ];
 
-function ProjectPreview({ project }) {
+function ProjectPreview({ project, category }) {
     if (project.image) {
         return (
             <img
                 className="project-image"
                 src={project.image}
-                alt={`${project.name} loyihasi`}
+                alt={`${project.name} project`}
                 loading="lazy"
             />
         );
@@ -86,13 +66,15 @@ function ProjectPreview({ project }) {
         <div className={`project-placeholder preview-${project.type}`}>
             <span className="preview-number">{project.number}</span>
             <span className="preview-name">{project.name}</span>
-            <span className="preview-category">{project.category}</span>
+            <span className="preview-category">{category}</span>
             <span className="preview-decoration">✳</span>
         </div>
     );
 }
 
 export default function Portfolio() {
+    const { t } = useTranslation();
+
     return (
         <section className="portfolio" id="portfolio">
             <div className="portfolio-container">
@@ -106,85 +88,95 @@ export default function Portfolio() {
                     viewport={{ once: true }}
                 >
                     <span className="portfolio-label">
-                        03 — MENING ISHLARIM
+                        {t("portfolio.label")}
                     </span>
 
                     <h2 className="portfolio-title">
-                        Tanlangan
+                        {t("portfolio.titleLine1")}
                         <br />
-                        loyihalarim<span>.</span>
+                        {t("portfolio.titleLine2")}<span>.</span>
                     </h2>
 
                     <div className="portfolio-header-bottom">
-                        <p>
-                            G‘oyalar, izlanishlar va kod orqali yaratilgan
-                            raqamli loyihalarim bilan tanishing.
-                        </p>
+                        <p>{t("portfolio.intro")}</p>
 
                         <span className="portfolio-total">
-                            {String(projects.length).padStart(2, "0")} TA LOYIHA
+                            {t("portfolio.projectCount", {
+                                count: String(projects.length).padStart(2, "0"),
+                            })}
                         </span>
                     </div>
                 </motion.div>
 
                 {/* PROJECTS */}
                 <div className="portfolio-grid">
-                    {projects.map((project, index) => (
-                        <motion.a
-                            key={project.number}
-                            href={project.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="portfolio-card"
-                            initial={{ opacity: 0, y: 35 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{
-                                duration: 0.6,
-                                delay: (index % 2) * 0.12,
-                            }}
-                            viewport={{ once: true, amount: 0.12 }}
-                            whileHover={{ y: -6 }}
-                            whileTap={{ scale: 0.99 }}
-                        >
-                            <div className="portfolio-image">
-                                <ProjectPreview project={project} />
+                    {projects.map((project, index) => {
+                        const category = t(
+                            `portfolio.projects.${project.translationKey}.category`
+                        );
 
-                                <div className="portfolio-image-overlay" />
+                        return (
+                            <motion.a
+                                key={project.number}
+                                href={project.link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="portfolio-card"
+                                initial={{ opacity: 0, y: 35 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{
+                                    duration: 0.6,
+                                    delay: (index % 2) * 0.12,
+                                }}
+                                viewport={{ once: true, amount: 0.12 }}
+                                whileHover={{ y: -6 }}
+                                whileTap={{ scale: 0.99 }}
+                            >
+                                <div className="portfolio-image">
+                                    <ProjectPreview
+                                        project={project}
+                                        category={category}
+                                    />
 
-                                <span className="project-number">
-                                    {project.number}
-                                </span>
+                                    <div className="portfolio-image-overlay" />
 
-                                <span className="project-open">
-                                    <FiArrowUpRight />
-                                </span>
-                            </div>
+                                    <span className="project-number">
+                                        {project.number}
+                                    </span>
 
-                            <div className="portfolio-card-content">
-                                <div className="portfolio-card-heading">
-                                    <div>
-                                        <span className="project-category">
-                                            {project.category}
-                                        </span>
+                                    <span className="project-open">
+                                        <FiArrowUpRight />
+                                    </span>
+                                </div>
 
-                                        <h3>{project.name}</h3>
+                                <div className="portfolio-card-content">
+                                    <div className="portfolio-card-heading">
+                                        <div>
+                                            <span className="project-category">
+                                                {category}
+                                            </span>
+
+                                            <h3>{project.name}</h3>
+                                        </div>
+
+                                        <FiArrowUpRight className="portfolio-card-arrow" />
                                     </div>
 
-                                    <FiArrowUpRight className="portfolio-card-arrow" />
-                                </div>
+                                    <p className="project-description">
+                                        {t(
+                                            `portfolio.projects.${project.translationKey}.description`
+                                        )}
+                                    </p>
 
-                                <p className="project-description">
-                                    {project.description}
-                                </p>
-
-                                <div className="project-technologies">
-                                    {project.technologies.map((tech) => (
-                                        <span key={tech}>{tech}</span>
-                                    ))}
+                                    <div className="project-technologies">
+                                        {project.technologies.map((tech) => (
+                                            <span key={tech}>{tech}</span>
+                                        ))}
+                                    </div>
                                 </div>
-                            </div>
-                        </motion.a>
-                    ))}
+                            </motion.a>
+                        );
+                    })}
                 </div>
 
                 {/* FOOTER */}
@@ -195,8 +187,8 @@ export default function Portfolio() {
                     transition={{ duration: 0.7 }}
                     viewport={{ once: true }}
                 >
-                    <span>HAR BIR LOYIHA — YANGI TAJRIBA.</span>
-                    <span>DAVOMI BOR...</span>
+                    <span>{t("portfolio.footerLeft")}</span>
+                    <span>{t("portfolio.footerRight")}</span>
                 </motion.div>
 
             </div>

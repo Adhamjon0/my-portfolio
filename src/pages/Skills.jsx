@@ -1,12 +1,14 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
 import {
     Code2,
     Palette,
     Layers3,
-    Database,
-    Wrench,
+    Compass,
+    Languages,
+    Dumbbell,
     ArrowUpRight,
 } from "lucide-react";
 
@@ -15,42 +17,45 @@ import "./Skills.css";
 const skillGroups = [
     {
         number: "01",
-        title: "Frontend dasturlash",
-        description: "Veb-saytlar va foydalanuvchi interfeyslarini yaratish.",
+        id: "frontend",
         icon: Code2,
-        skills: ["HTML5", "CSS3", "JavaScript", "React", "Responsive Design"],
+        skills: ["HTML5", "CSS3", "JavaScript", "React.js", "Responsive Design"],
     },
     {
         number: "02",
-        title: "Dizayn va interfeys",
-        description: "Zamonaviy va foydalanuvchiga qulay dizaynlar.",
+        id: "design",
         icon: Palette,
         skills: ["Figma", "UI / UX", "CSS Animations", "Framer Motion"],
     },
     {
         number: "03",
-        title: "Kutubxonalar va vositalar",
-        description: "Loyihalarni ishlab chiqishda foydalanadigan texnologiyalar.",
+        id: "tools",
         icon: Layers3,
-        skills: ["Vite", "Bootstrap", "Tailwind CSS", "SCSS"],
+        skills: ["Vite", "SCSS", "Bootstrap", "Tailwind CSS", "REST API", "Git", "GitHub"],
     },
     {
         number: "04",
-        title: "Dasturlash va API",
-        description: "Ma'lumotlar bilan ishlash va dasturlash asoslari.",
-        icon: Database,
-        skills: ["REST API", "Python", "C#", "JSON"],
+        id: "tourism",
+        icon: Compass,
+        skills: ["Turizm", "Gidlik", "Tarixiy meros", "Sayohatni rejalashtirish"],
     },
     {
         number: "05",
-        title: "Ishlab chiqish vositalari",
-        description: "Kod yozish, boshqarish va loyihalarni joylashtirish.",
-        icon: Wrench,
-        skills: ["Git", "GitHub", "VS Code", "Vercel"],
+        id: "languages",
+        icon: Languages,
+        skills: ["O‘zbek tili", "Fransuz tili", "Ingliz tili", "Rus tili", "Tarjimonlik"],
+    },
+    {
+        number: "06",
+        id: "sports",
+        icon: Dumbbell,
+        skills: ["Futbol", "Kibersport", "Fitness", "Kuch mashqlari"],
     },
 ];
 
 export default function Skills() {
+    const { t } = useTranslation();
+
     return (
         <section className="skills" id="skills">
             <div className="skills-container">
@@ -64,22 +69,19 @@ export default function Skills() {
                     viewport={{ once: true }}
                 >
                     <span className="skills-label">
-                        04 — MENING KO‘NIKMALARIM
+                        {t("skills.label")}
                     </span>
 
                     <h2 className="skills-title">
-                        Bilim va
+                        {t("skills.titleLine1")}
                         <br />
-                        texnologiyalar<span>.</span>
+                        {t("skills.titleLine2")}<span>.</span>
                     </h2>
 
                     <div className="skills-heading-bottom">
-                        <p>
-                            G‘oyalarni hayotga tatbiq etishda foydalanadigan
-                            texnologiyalar va vositalar.
-                        </p>
+                        <p>{t("skills.description")}</p>
 
-                        <span>DOIMIY RIVOJLANISH</span>
+                        <span>{t("skills.development")}</span>
                     </div>
                 </motion.div>
 
@@ -112,15 +114,17 @@ export default function Skills() {
                                     />
                                 </div>
 
-                                <h3>{group.title}</h3>
+                                <h3>{t(`skills.groups.${group.id}.title`)}</h3>
 
                                 <p className="skill-description">
-                                    {group.description}
+                                    {t(`skills.groups.${group.id}.description`)}
                                 </p>
 
                                 <div className="skill-tags">
-                                    {group.skills.map((skill) => (
-                                        <span key={skill}>{skill}</span>
+                                    {group.skills.map((skill, skillIndex) => (
+                                        <span key={skillIndex}>
+                                            {t(`skills.groups.${group.id}.tags.${skillIndex}`)}
+                                        </span>
                                     ))}
                                 </div>
 
@@ -142,8 +146,8 @@ export default function Skills() {
                     transition={{ duration: 0.8 }}
                     viewport={{ once: true }}
                 >
-                    <span>O‘RGANISH — TO‘XTAMAYDIGAN JARAYON.</span>
-                    <span>05 / 05</span>
+                    <span>{t("skills.footer")}</span>
+                    <span>{t("skills.count")}</span>
                 </motion.div>
 
             </div>

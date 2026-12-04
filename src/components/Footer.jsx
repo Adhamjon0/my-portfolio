@@ -1,6 +1,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
 import {
     FaInstagram,
     FaLinkedinIn,
@@ -10,7 +11,6 @@ import {
     FaFacebookF,
 } from "react-icons/fa";
 import { FiArrowUpRight, FiArrowUp } from "react-icons/fi";
-import { useTranslation } from "react-i18next";
 import "./Footer.css";
 
 export default function Footer() {
@@ -62,7 +62,7 @@ export default function Footer() {
 
             <div className="footer-container">
 
-                {/* TOP SECTION */}
+                {/* TOP */}
                 <motion.div
                     className="footer-top"
                     initial={{ opacity: 0, y: 25 }}
@@ -72,7 +72,7 @@ export default function Footer() {
                 >
                     <div className="footer-brand">
                         <span className="footer-overline">
-                            THANK YOU FOR VISITING
+                            {t("footer.thankYou")}
                         </span>
 
                         <h2 className="footer-logo">
@@ -80,32 +80,32 @@ export default function Footer() {
                         </h2>
 
                         <p className="footer-description">
-                            {t("footer.motivation")}
+                            {t("footer.description")}
                         </p>
                     </div>
 
                     <div className="footer-message">
                         <span className="footer-message-label">
-                            A THOUGHT TO REMEMBER
+                            {t("footer.remember")}
                         </span>
 
                         <p>
-                            “Great design is not just seen —
-                            <span> it is felt.</span>”
+                            “{t("footer.quoteStart")}
+                            <span>{t("footer.quoteHighlight")}</span>”
                         </p>
                     </div>
                 </motion.div>
 
                 <div className="footer-divider" />
 
-                {/* SOCIAL SECTION */}
+                {/* SOCIAL LINKS */}
                 <div className="footer-middle">
                     <div className="footer-social-info">
                         <span className="footer-section-label">
-                            LET'S CONNECT
+                            {t("footer.connect")}
                         </span>
 
-                        <p>Find me across the digital world.</p>
+                        <p>{t("footer.socialDescription")}</p>
                     </div>
 
                     <div className="socials">
@@ -137,28 +137,28 @@ export default function Footer() {
 
                 <div className="footer-divider" />
 
-                {/* BOTTOM SECTION */}
+                {/* BOTTOM */}
                 <div className="footer-bottom">
                     <p className="copyright">
                         © {new Date().getFullYear()}{" "}
                         <span>ADHAMJON SODIQOV</span>
                         <span className="copyright-dot">.</span>
-                        {" "}All rights reserved.
+                        {" "}{t("footer.rights")}
                     </p>
 
                     <button
                         className="back-to-top"
                         onClick={scrollToTop}
-                        aria-label="Back to top"
+                        aria-label={t("footer.backToTop")}
                     >
-                        BACK TO TOP
+                        {t("footer.backToTop")}
                         <FiArrowUp />
                     </button>
                 </div>
 
-                {/* FOOTER INDEX */}
+                {/* FINAL TEXT */}
                 <div className="footer-index">
-                    <span>DESIGNED WITH PURPOSE.</span>
+                    <span>{t("footer.finalText")}</span>
                     <span>ADAM / 001</span>
                 </div>
             </div>

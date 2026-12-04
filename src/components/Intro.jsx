@@ -1,7 +1,22 @@
 
-import React from "react";
 import { motion } from "framer-motion";
+import adamImage from "../pages/photos/adam.png";
 import "./Intro.css";
+
+const textAnimation = {
+    hidden: {
+        opacity: 0,
+        y: 25,
+    },
+    visible: {
+        opacity: 1,
+        y: 0,
+        transition: {
+            duration: 0.7,
+            ease: [0.22, 1, 0.36, 1],
+        },
+    },
+};
 
 export default function Intro() {
     return (
@@ -12,64 +27,105 @@ export default function Intro() {
 
                 <motion.div
                     className="intro-content"
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.9, ease: "easeOut" }}
+                    initial="hidden"
+                    animate="visible"
+                    variants={{
+                        visible: {
+                            transition: {
+                                staggerChildren: 0.15,
+                                delayChildren: 0.2,
+                            },
+                        },
+                    }}
                 >
                     <motion.span
                         className="intro-greeting"
-                        initial={{ opacity: 0, y: 15 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6, delay: 0.2 }}
+                        variants={textAnimation}
                     >
-                        SALOM, MEN
+                        HELLO, I'M
                     </motion.span>
 
-                    <motion.h1
-                        className="intro-name"
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.35 }}
+                    <motion.div
+                        className="intro-slogan-wrapper"
+                        initial={{
+                            opacity: 0,
+                            clipPath: "inset(0 100% 0 0)",
+                        }}
+                        animate={{
+                            opacity: 1,
+                            clipPath: "inset(0 0 0 0)",
+                        }}
+                        transition={{
+                            duration: 1.2,
+                            delay: 0.4,
+                            ease: [0.76, 0, 0.24, 1],
+                        }}
                     >
-                        Adhamjon
-                        <br />
-                        <span>Sodiqov.</span>
-                    </motion.h1>
+                        <h1 className="intro-slogan">
+                            LIVE WITH
+                            <br />
+                            <span>PURPOSE.</span>
+                        </h1>
+                    </motion.div>
+
+                    <motion.h2
+                        className="intro-name"
+                        variants={textAnimation}
+                    >
+                        Adhamjon <span>Sodiqov.</span>
+                    </motion.h2>
 
                     <motion.div
                         className="intro-role"
-                        initial={{ opacity: 0, y: 15 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.7, delay: 0.55 }}
+                        variants={textAnimation}
                     >
-                        Frontend Developer
+                        Frontend Developer <span>&</span> Tour Guide
                     </motion.div>
 
-                    <motion.p
-                        className="intro-desc"
-                        initial={{ opacity: 0, y: 15 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.7, delay: 0.7 }}
+                    <motion.div
+                        className="intro-bottom-line"
+                        variants={textAnimation}
                     >
-                        Zamonaviy va qulay web-saytlar yarataman.
-                    </motion.p>
+                        <span />
+                        <p>DESIGN. DEVELOP. EXPLORE.</p>
+                    </motion.div>
                 </motion.div>
 
                 <motion.div
                     className="intro-image-wrapper"
-                    initial={{ opacity: 0, scale: 0.92, y: 25 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    initial={{
+                        opacity: 0,
+                        scale: 0.92,
+                        y: 35,
+                    }}
+                    animate={{
+                        opacity: 1,
+                        scale: 1,
+                        y: 0,
+                    }}
                     transition={{
                         duration: 1,
-                        delay: 0.4,
-                        ease: "easeOut"
+                        delay: 0.7,
+                        ease: [0.22, 1, 0.36, 1],
                     }}
                 >
-                    <div className="intro-image">
+                    <motion.div
+                        className="intro-image"
+                        whileHover={{
+                            scale: 1.025,
+                            y: -5,
+                        }}
+                        transition={{ duration: 0.4 }}
+                    >
                         <img
-                            src="/images/intro.jpg"
+                            src={adamImage}
                             alt="Adhamjon Sodiqov"
                         />
+                    </motion.div>
+
+                    <div className="intro-image-caption">
+                        <span>01 / 01</span>
+                        <span>ADHAMJON SODIQOV</span>
                     </div>
                 </motion.div>
 
