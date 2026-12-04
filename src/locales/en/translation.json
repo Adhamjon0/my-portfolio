@@ -81,6 +81,18 @@
             "weather": {
                 "category": "WEATHER APP",
                 "description": "A simple and user-friendly application for checking weather information."
+            },
+            "mubook": {
+                "category": "Online Bookstore",
+                "description": "A modern online bookstore for discovering, browsing and purchasing books."
+            },
+            "adamAi": {
+                "category": "AI APPLICATION",
+                "description": "An innovative AI application designed to provide intelligent solutions and seamless user experience."
+            },
+            "mlibrary": {
+                "category": "Online Library",
+                "description": "A modern online library for discovering, browsing and accessing books."
             }
         }
     },

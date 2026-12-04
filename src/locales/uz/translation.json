@@ -81,6 +81,18 @@
             "weather": {
                 "category": "OB-HAVO ILOVASI",
                 "description": "Ob-havo ma’lumotlarini ko‘rish uchun yaratilgan sodda va qulay ilova."
+            },
+            "mubook": {
+                "category": "Online Bookstore",
+                "description": "Kitoblarni izlash, tanlash va xarid qilish uchun yaratilgan zamonaviy onlayn kitob do‘koni."
+            },
+            "adamAi": {
+                "category": "AI ILOVASI",
+                "description": "Intellektual yechimlar va judda yaxshi foydalanuvchi tajribasi uchun yaratilgan innovatsion AI ilovasi."
+            },
+            "mlibrary": {
+                "category": "Online Kutubhona",
+                "description": "Kitoblarni izlash, tanlash va o‘qish uchun yaratilgan zamonaviy onlayn kutubxona platformasi."
             }
         }
     },

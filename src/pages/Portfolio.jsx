@@ -31,7 +31,7 @@ const projects = [
         translationKey: "velora",
     },
     {
-        number: "05",
+        number: "04",
         name: "ADAM ESTATE",
         link: "https://adam-estate-khaki.vercel.app/",
         technologies: ["React", "JavaScript", "CSS"],
@@ -39,13 +39,39 @@ const projects = [
         translationKey: "adamEstate",
     },
     {
-        number: "06",
+        number: "05",
         name: "WEATHER APP",
         link: "https://adam-weather-sand.vercel.app/",
         technologies: ["JavaScript", "API", "CSS"],
         type: "weather",
         translationKey: "weather",
     },
+
+    {
+        number: "06",
+        name: "MUBOOK",
+        link: "https://mubook.vercel.app/",
+        technologies: ["React", "JavaScript", "CSS", "Vite"],
+        type: "mubook",
+        translationKey: "mubook",
+    },
+    {
+        number: "07",
+        name: "ADAM AI",
+        link: "https://adamai-delta.vercel.app/",
+        technologies: ["React", "JavaScript", "CSS", "UI/UX Design"],
+        type: "adamAi",
+        translationKey: "adamAi",
+    },
+    {
+        number: "08",
+        name: "MLIBRARY",
+        link: "https://mublibrary.vercel.app/",
+        technologies: ["React", "JavaScript", "CSS", "Vite"],
+        type: "mlibrary",
+        translationKey: "mlibrary",
+    },
+
 ];
 
 function ProjectPreview({ project, category }) {

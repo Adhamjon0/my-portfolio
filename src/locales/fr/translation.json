@@ -81,6 +81,18 @@
             "weather": {
                 "category": "APPLICATION MÉTÉO",
                 "description": "Une application simple et pratique pour consulter les informations météorologiques."
+            },
+            "mubook": {
+                "category": "Librairie en ligne",
+                "description": "Une librairie en ligne moderne pour découvrir, parcourir et acheter des livres."
+            },
+            "adamAi": {
+                "category": "APPLICATION D'IA",
+                "description": "Une application d'IA innovante conçue pour fournir des solutions intelligentes et une expérience utilisateur transparente."
+            },
+            "mlibrary": {
+                "category": "Bibliothèque en ligne",
+                "description": "Une bibliothèque en ligne moderne pour découvrir, parcourir et emprunter des livres."
             }
         }
     },
