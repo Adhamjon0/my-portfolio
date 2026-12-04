@@ -5,8 +5,6 @@ import { FiArrowUpRight } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
 
 import "./Portfolio.css";
-import velora from "../pages/photos/velor.png";
-
 const projects = [
     {
         number: "01",
